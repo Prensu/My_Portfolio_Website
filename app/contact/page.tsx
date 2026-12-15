@@ -1,9 +1,5 @@
-import { Contact } from "../../components/Contact"
-export const metadata = { title: "Contact" }
-export default function ContactPage() {
-  return (
-    <section className="wrap inside">
-      <Contact />
-    </section>
-  )
+import { SectionLink } from "../../components/SectionLink"
+
+export default function Page() {
+  return <SectionLink section="contact" title="Contact" />
 }

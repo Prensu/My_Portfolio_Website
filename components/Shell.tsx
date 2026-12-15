@@ -1,19 +1,11 @@
 "use client"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Sun, Moon, Download, Menu, X } from "lucide-react"
 import { profile } from "../lib/profile"
-const navigation = [
-  ["Home", "/"],
-  ["Projects", "/projects"],
-  ["About", "/about"],
-  ["Stack", "/stack"],
-  ["Contact", "/contact"],
-]
+const navigation = ["Home", "Projects", "About", "Stack", "Contact"]
 
 export function Header() {
-  const pathname = usePathname()
+  const [active, setActive] = useState("")
   const [dark, setDark] = useState(false)
   const [menu, setMenu] = useState(false)
   useEffect(() => {
@@ -25,8 +17,26 @@ export function Header() {
     return () => window.removeEventListener("keydown", escape)
   }, [])
   useEffect(() => {
-    setMenu(false)
-  }, [pathname])
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"))
+    if (!sections.length) {
+      if (location.pathname.startsWith("/projects/")) setActive("projects")
+      return
+    }
+    const header = document.querySelector("header")!
+    function update() {
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const line = header.offsetHeight + Math.min(160, window.innerHeight * 0.18)
+      const current = sections.filter((s) => s.getBoundingClientRect().top <= line).at(-1)
+      setActive(end ? "contact" : (current?.id ?? "home"))
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [])
   function theme() {
     document.documentElement.dataset.theme = dark ? "day" : "night"
     try {
@@ -37,23 +47,24 @@ export function Header() {
   return (
     <header>
       <div className="wrap header">
-        <Link href="/" className="brand" onClick={() => setMenu(false)}>
+        <a href="/#home" className="brand" onClick={() => setMenu(false)}>
           <img src="/prensu.jpg" alt="" height="48" width="48" />
           Prensu Dangol
-        </Link>
+        </a>
         <nav className={menu ? "open-menu" : ""} aria-label="Portfolio" id="nav">
-          {navigation.map(([t, url]) => (
-            <Link
-              key={url}
-              href={url}
-              onClick={() => setMenu(false)}
-              aria-current={
-                pathname === url || (url !== "/" && pathname.startsWith(url + "/")) ? "page" : undefined
-              }
-            >
-              {t}
-            </Link>
-          ))}
+          {navigation.map((title) => {
+            const id = title.toLowerCase()
+            return (
+              <a
+                key={id}
+                href={"/#" + id}
+                onClick={() => setMenu(false)}
+                aria-current={active === id ? "location" : undefined}
+              >
+                {title}
+              </a>
+            )
+          })}
         </nav>
         <div className="utilities">
           <button
@@ -102,13 +113,5 @@ export function Clock() {
     <span className="clock" title="Nepal local time">
       {time || "UTC+5:45"}
     </span>
-  )
-}
-export function Stage({ children }: { children: React.ReactNode }) {
-  const path = usePathname()
-  return (
-    <main id="main" key={path} className={"stage" + (path === "/" ? " landing" : "")}>
-      {children}
-    </main>
   )
 }

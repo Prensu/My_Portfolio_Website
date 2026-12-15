@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
@@ -63,21 +64,32 @@ test("Gemini response and outage fallback with mocked network", async (t) => {
 })
 
 import { caseInfo } from "../lib/cases"
-import { keyLayout, skills, skillHref } from "../lib/skills"
+import { keyLayout, skills } from "../lib/skills"
 import { projectDeck } from "../lib/geometry"
 import { GET as activity } from "../app/api/activity/route"
 import { getProjects } from "../server/projects"
 
-test("every key has a unique shortcut and a reachable destination", () => {
+test("keys have unique shortcuts and no project destinations", () => {
   assert.equal(keyLayout.length, 15)
   assert.equal(keyLayout[0], null)
   assert.equal(keyLayout.at(-1), null)
   assert.equal(new Set(skills.map((s) => s.code)).size, 13)
   for (const s of skills) {
-    const url = skillHref(s)
-    if (s.project === "portfolio") assert.equal(url, "/stack?skill=" + s.code)
-    else assert.ok(projects.some((p) => url === "/projects/" + p.id))
+    assert.ok(s.name)
+    assert.ok(!("project" in s))
   }
+  assert.doesNotMatch(
+    readFileSync("components/Keyboard.tsx", "utf8"),
+    /href=|router\.|window\.location|projects\./,
+  )
+})
+test("the original two-page CV is served unchanged", () => {
+  const cv = readFileSync("public" + profile.resume)
+  assert.equal(
+    createHash("sha256").update(cv).digest("hex"),
+    "899194d7e456058fb62611775649fade3a94b62f2bf0f590e0febbf2fd2d85fe",
+  )
+  assert.match(answer("CV").text, /two-page/)
 })
 test("the camera preserves vertical switch travel at both ends of the tilt range", () => {
   for (const yaw of [-0.455, -0.38, -0.305])

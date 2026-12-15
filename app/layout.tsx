@@ -3,11 +3,10 @@ import "@fontsource-variable/inter"
 import "@fontsource/caveat/latin-600.css"
 import "./globals.css"
 import "./chat.css"
-import { Header, Stage } from "../components/Shell"
+import { Header } from "../components/Shell"
 import { Chat } from "../components/Chat"
 import { profile } from "../lib/profile"
 
-export const dynamic = "force-dynamic"
 export const metadata: Metadata = {
   title: { default: profile.name + " | " + profile.role, template: "%s · " + profile.name },
   description:
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang="en" suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -28,7 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <Header />
-        <Stage>{children}</Stage>
+        <main id="main">{children}</main>
         <Chat />
       </body>
     </html>

@@ -12,3 +12,5 @@ dist/
 *.db*
 *.log
 next-env.d.ts
+
+.pages-build/

@@ -1,5 +1,4 @@
 "use client"
-import Link from "next/link"
 import { useEffect, useState } from "react"
 import { Github } from "lucide-react"
 import { Artwork } from "./Artwork"
@@ -23,7 +22,7 @@ export function Projects({ list }: { list: Project[] }) {
       </div>
       <div className="gallery" key={group}>
         {shown.map((p, i) => (
-          <Link
+          <a
             href={"/projects/" + p.id}
             className="project"
             key={p.id}
@@ -33,9 +32,9 @@ export function Projects({ list }: { list: Project[] }) {
             <div className="kind">
               {p.kind} <span>/</span> {caseInfo[p.id].year}
             </div>
-            <h2>{p.title}</h2>
+            <h3>{p.title}</h3>
             <p>{p.summary}</p>
-          </Link>
+          </a>
         ))}
       </div>
     </>
@@ -45,6 +44,7 @@ export function Projects({ list }: { list: Project[] }) {
 export function Activity({ id }: { id: string }) {
   const [date, setDate] = useState<string>()
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_PAGES === "1") return
     const c = new AbortController()
     fetch("/api/activity?id=" + encodeURIComponent(id), { signal: c.signal })
       .then((res) => res.json())

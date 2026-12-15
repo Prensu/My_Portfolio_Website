@@ -8,7 +8,7 @@ import { projects } from "../lib/profile"
 import { Bubbles } from "./Icons"
 
 type Message = { role: "user" | "model"; text: string; links?: Answer["links"] }
-const storage = "pd-portfolio-conversation-v2"
+const storage = "pd-portfolio-conversation-v3"
 const ttl = 7200000
 
 export function Chat() {
@@ -70,24 +70,25 @@ export function Chat() {
     setInput("")
     field.current?.focus()
     let response: Answer & { mode?: string } = answer(message, topic)
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          message,
-          topic,
-          history: messages.slice(-8).map(({ role, text }) => ({ role, text })),
-        }),
-        signal: AbortSignal.timeout(11000),
-      })
-      if (res.ok) {
-        const value = await res.json()
-        if (value?.text && value?.topic) response = value
+    if (process.env.NEXT_PUBLIC_PAGES !== "1")
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            message,
+            topic,
+            history: messages.slice(-8).map(({ role, text }) => ({ role, text })),
+          }),
+          signal: AbortSignal.timeout(11000),
+        })
+        if (res.ok) {
+          const value = await res.json()
+          if (value?.text && value?.topic) response = value
+        }
+      } catch {
+        /* The catalog also works if the visitor loses their connection. */
       }
-    } catch {
-      /* The catalog also works if the visitor loses their connection. */
-    }
     if (current.current !== seq) return
     const next: Message[] = [
       ...list.slice(-39),
@@ -153,7 +154,7 @@ export function Chat() {
               <div key={i} className={role}>
                 {text}
                 {links?.map(({ label, url }) => {
-                  const local = url.startsWith("#")
+                  const local = url.startsWith("#") || url.startsWith("/#")
                   if (/^\/(projects|about)(\/|$)/.test(url))
                     return (
                       <Link key={url} href={url} onClick={close}>

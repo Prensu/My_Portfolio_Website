@@ -84,7 +84,7 @@ function Finishes() {
       <filter id="blur" x="-60%" y="-70%" width="235%" height="280%">
         <feGaussianBlur stdDeviation="28" />
       </filter>
-      <filter id="contact" x="-55%" y="-70%" width="215%" height="250%">
+      <filter id="deck-contact-shadow" x="-55%" y="-70%" width="215%" height="250%">
         <feGaussianBlur stdDeviation="9" />
       </filter>
       <filter id="small" x="-30%" y="-40%" width="165%" height="200%">
@@ -138,7 +138,7 @@ const Base = memo(function Base({ p }: { p: Projection }) {
             rx="34"
             fill="#292421"
             opacity=".45"
-            filter="url(#contact)"
+            filter="url(#deck-contact-shadow)"
           />
         </g>
       </g>
@@ -149,7 +149,7 @@ const Base = memo(function Base({ p }: { p: Projection }) {
           strokeWidth="21"
           opacity=".16"
           transform="translate(3 12)"
-          filter="url(#contact)"
+          filter="url(#deck-contact-shadow)"
         />
         <path d={cordPath} stroke="#a32417" strokeWidth="16" />
         <path d={cordPath} stroke="#ef3c25" strokeWidth="13" transform="translate(0 -1.5)" />
@@ -304,7 +304,7 @@ export function Deck({
       viewBox="0 0 756 616"
       className="deck"
       role="group"
-      aria-label="Interactive 3D keyboard. Select a technology to see a project. Escape resets the keyboard and Return opens the tech stack."
+      aria-label="Interactive 3D keyboard. Press a key to see its name. Escape clears the selection."
       style={style}
     >
       <Finishes />
@@ -354,7 +354,7 @@ export function Deck({
               data-key={i}
               role="button"
               tabIndex={0}
-              aria-label={skill ? skill.name : i === 0 ? "Reset keyboard" : "Open tech stack"}
+              aria-label={skill ? skill.name : i === 0 ? "Reset keyboard" : "Enter"}
               transform={`translate(${x} ${y})`}
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse") onHover(i)

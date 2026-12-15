@@ -27,7 +27,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
   if (/\b(resum[eé]|r[eé]sum[eé]|cv)\b/.test(s))
     return {
       topic: "resume",
-      text: "Here’s Prensu’s one-page resume with his technical skills, selected work and contact details.",
+      text: "Here’s Prensu’s two-page CV with his technical skills, selected work and contact details.",
       links: [{ label: "View resume", url: profile.resume }],
     }
   if (
@@ -55,7 +55,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
   if (/this (site|portfolio|website)|keyboard|3d|keycap/.test(s))
     return {
       topic: "profile",
-      text: "This portfolio uses Next.js and TypeScript. The 3D keyboard shows Prensu’s tools. Select a key to discover where he uses it. Prisma and SQLite supply the project catalog.",
+      text: "This portfolio uses Next.js and TypeScript. The 3D keyboard shows Prensu’s tools. Press a key to see the technology name or switch on the sound to hear each keystroke. Prisma and SQLite supply the project catalog.",
     }
   if (/\b(ai|ml|machine learning) (projects?|work|tools?)\b/.test(s) && !named)
     return {
@@ -117,13 +117,13 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
     return {
       topic: "stack",
       text: "Prensu uses React, Next.js and TypeScript for the web, Express and FastAPI for APIs, and Python, Keras and TensorFlow for AI work. His projects also use MongoDB, SQLite and FFmpeg.",
-      links: [{ label: "See projects", url: "/projects" }],
+      links: [{ label: "See projects", url: "/#projects" }],
     }
   if (/\b(hi|hey|hello|namaste|about|prensu|who|yourself|you|him|background|what.*do)\b/.test(s))
     return {
       topic: "profile",
       text: "Namaste! Prensu Dangol is a developer in Nepal. He builds full-stack apps and Python AI tools, from a trekking gear store to an automated Python code reviewer.",
-      links: [{ label: "About Prensu", url: "/about" }],
+      links: [{ label: "About Prensu", url: "/#about" }],
     }
   if (/thank/.test(s))
     return {

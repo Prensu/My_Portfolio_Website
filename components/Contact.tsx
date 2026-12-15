@@ -22,9 +22,9 @@ export function Contact() {
   return (
     <div className="contact">
       <div>
-        <h1>
+        <h2 className="section-title" id="contact-title">
           Let’s talk<i>.</i>
-        </h1>
+        </h2>
         <p className="lead">Have a project in mind, a role to discuss or a question about my work?</p>
         <div className="addresses">
           <div>
@@ -68,7 +68,7 @@ export function Contact() {
             encodeURIComponent(body)
         }}
       >
-        <h2>Write an email</h2>
+        <h3>Write an email</h3>
         <label>
           Your name
           <input

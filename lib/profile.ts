@@ -4,10 +4,10 @@ export { projects }
 export type Project = (typeof projects)[number]
 export const profile = {
   name: "Prensu Dangol",
-  role: "Full-stack Developer & AI Engineer",
+  role: "AI/ML Engineer & Full-stack Developer",
   country: "Nepal",
   email: "dangolprensu17newar@gmail.com",
   github: "https://github.com/Prensu",
   linkedin: "https://www.linkedin.com/in/prensu-dangol-37ab56273/",
-  resume: "/Prensu-Dangol-Resume.pdf",
+  resume: "/Prensu_dangol_cv.pdf",
 }

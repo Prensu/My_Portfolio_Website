@@ -6,6 +6,10 @@ import { caseInfo } from "../../../lib/cases"
 import { Activity } from "../../../components/Projects"
 import { Artwork } from "../../../components/Artwork"
 import { projects } from "../../../lib/profile"
+export function generateStaticParams() {
+  return projects.map(({ id }) => ({ slug: id }))
+}
+
 type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
@@ -21,10 +25,10 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="wrap inside detail">
       <div className="inline-title">
-        <Link href="/projects" className="textlink">
+        <a href="/#projects" className="textlink">
           <List size={17} />
           All projects
-        </Link>
+        </a>
         <Activity id={p.id} />
       </div>
       <div className="feature">

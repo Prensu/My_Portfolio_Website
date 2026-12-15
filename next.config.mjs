@@ -3,7 +3,7 @@ export default {
   poweredByHeader: false,
   images: { unoptimized: true },
   outputFileTracingIncludes: {
-    "/projects": ["./.generated/portfolio.db"],
+    "/": ["./.generated/portfolio.db"],
     "/projects/*": ["./.generated/portfolio.db"],
   },
   experimental: { cpus: 3 },

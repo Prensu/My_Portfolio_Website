@@ -1,11 +1,8 @@
 "use client"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Volume2, VolumeX, X } from "lucide-react"
 import { Deck } from "./Deck"
-import { keyLayout, skillHref } from "../lib/skills"
-import { projects } from "../lib/profile"
+import { keyLayout } from "../lib/skills"
 
 function clack(audio: AudioContext, key: number) {
   if (audio.state === "suspended") void audio.resume()
@@ -30,7 +27,7 @@ function clack(audio: AudioContext, key: number) {
 }
 
 export function Keyboard() {
-  const router = useRouter()
+  const instrument = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(false)
   const [active, setActive] = useState(-1)
   const [selected, select] = useState(-1)
@@ -49,14 +46,11 @@ export function Keyboard() {
           clack((audio.current ??= new AudioContext()), i)
         } catch {}
       }
-      if (i === 14) {
-        router.push("/stack")
-        return
-      }
+      if (i === 14) return
       select(i === 0 ? -1 : i)
       setHover(-1)
     },
-    [router, sound],
+    [sound],
   )
   useEffect(() => {
     const clean = () => {
@@ -83,7 +77,12 @@ export function Keyboard() {
       setPose([x, y])
       if (Math.abs(a - x) + Math.abs(b - y) > 0.001) animation = requestAnimationFrame(frame)
     }
+    const visible = () => {
+      const rect = instrument.current?.getBoundingClientRect()
+      return rect && rect.bottom > 0 && rect.top < window.innerHeight
+    }
     const move = (e: PointerEvent) => {
+      if (!visible()) return
       if (e.pointerType !== "mouse" || reduce.matches) return
       target.current = [
         -0.38 + 0.15 * (e.clientX / window.innerWidth - 0.5),
@@ -93,6 +92,7 @@ export function Keyboard() {
     }
     const listener = (e: KeyboardEvent) => {
       if (
+        !visible() ||
         e.repeat ||
         e.altKey ||
         e.metaKey ||
@@ -135,9 +135,8 @@ export function Keyboard() {
   }
   const skill = keyLayout[selected]
   const preview = keyLayout[hover]
-  const project = projects.find((p) => p.id === skill?.project)
   return (
-    <div className="instrument">
+    <div className="instrument" ref={instrument}>
       <Deck
         yaw={pose[0]}
         pitch={pose[1]}
@@ -150,10 +149,8 @@ export function Keyboard() {
       <div className="deck-info">
         {skill ? (
           <div className="readout" key={skill.code} aria-live="polite">
-            <Link href={skillHref(skill)}>
-              <strong>{skill.name}</strong>
-              <span>{project?.title || "My tech stack"}</span>
-            </Link>
+            <kbd>{skill.code}</kbd>
+            <strong>{skill.name}</strong>
             <button aria-label="Clear selection" onClick={() => select(-1)}>
               <X size={16} />
             </button>
@@ -161,7 +158,7 @@ export function Keyboard() {
         ) : hover >= 0 ? (
           <div className="inspect">
             <kbd>{preview?.code || (hover === 0 ? "Esc" : "Enter")}</kbd>{" "}
-            {preview?.name || (hover === 0 ? "Reset keyboard" : "Open tech stack")}
+            {preview?.name || (hover === 0 ? "Reset keyboard" : "Enter")}
           </div>
         ) : (
           <div className="try">

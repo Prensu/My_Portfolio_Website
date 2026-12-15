@@ -1,4 +1,3 @@
-import Link from "next/link"
 export default function NotFound() {
   return (
     <section className="wrap inside">
@@ -6,12 +5,12 @@ export default function NotFound() {
         Page not found<i>.</i>
       </h1>
       <div className="actions">
-        <Link className="button primary" href="/">
+        <a className="button primary" href="/#home">
           Home
-        </Link>
-        <Link href="/projects" className="button">
+        </a>
+        <a href="/#projects" className="button">
           All projects
-        </Link>
+        </a>
       </div>
     </section>
   )
