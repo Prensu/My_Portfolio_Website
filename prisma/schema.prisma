@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../.generated/db"
+}
+datasource db {
+  provider = "sqlite"
+}
+model Project {
+  id          String @id
+  position    Int    @unique
+  title       String
+  kind        String
+  summary     String
+  story       String
+  detail      String
+  stack       String
+  repo        String
+  demo        String?
+  published   Boolean @default(false)
+}

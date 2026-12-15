@@ -1,0 +1,39 @@
+{
+  "name": "prensu-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "content": "prisma generate && node --import tsx scripts/content.ts",
+    "dev": "npm run content && next dev --webpack",
+    "build": "npm run content && next build --webpack",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@prisma/adapter-libsql": "^7.1.0",
+    "@prisma/client": "^7.1.0",
+    "lucide-react": "^0.577.0",
+    "next": "16.5.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "^0.181.0",
+    "zod": "^4.1.12",
+    "simple-icons": "^16",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource/caveat": "^5.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "prisma": "^7.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  }
+}

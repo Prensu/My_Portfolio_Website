@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+.env*
+!.env.example
+*.tsbuildinfo
+.next-*
+.sites-runtime/
+.wrangler/
+.generated/
+*.db*
+*.log
+next-env.d.ts
