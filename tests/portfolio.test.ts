@@ -1,0 +1,117 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { answer, questions } from "../lib/answers"
+import { profile, projects } from "../lib/profile"
+import { chat } from "../server/chat"
+
+test("catalog and contact actions", () => {
+  assert.equal(projects.length, 6)
+  assert.deepEqual(
+    questions.map((q) => answer(q).topic),
+    ["work", "stack", "contact"],
+  )
+  for (const p of projects) {
+    assert.equal(answer(p.title).topic, p.id)
+    assert.ok(answer(p.title).links?.some((l) => l.url === p.repo))
+    assert.equal(
+      Boolean(answer("Is there a live demo?", p.id).links?.some((l) => l.label === "Live demo")),
+      Boolean(p.demo),
+    )
+  }
+  assert.equal(answer("How can I reach Prensu?").links?.[0].url, "mailto:" + profile.email)
+  assert.equal(answer("Resume").links?.[0].url, profile.resume)
+  assert.equal(readFileSync("public" + profile.resume, "utf8").slice(0, 4), "%PDF")
+})
+test("project context survives follow-up questions and switches on a new topic", () => {
+  const first = answer("Tell me about Yatriko Gears")
+  assert.match(answer("What stack does it use?", first.topic).text, /MongoDB/)
+  assert.match(answer("What about the code reviewer?", first.topic).text, /Python/)
+  assert.match(answer("How does it work?", "audio").text, /FFmpeg/)
+  assert.match(answer("Show his AI projects").text, /Digit/)
+  assert.match(answer("who is Prensu?").text, /Nepal/)
+})
+function post(message: string) {
+  return new Request("https://example.com/api/chat", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ message }),
+  })
+}
+test("chat accepts valid questions and rejects invalid input", async () => {
+  const ok = await chat(post("How can I contact him?"), {}, "test")
+  assert.equal(ok.status, 200)
+  assert.equal((await ok.json()).mode, "catalog")
+  assert.equal((await chat(post(" "), {}, "test")).status, 400)
+  assert.equal((await chat(post("a".repeat(1001)), {}, "test")).status, 400)
+  assert.equal((await chat(new Request("https://example.com/api/chat"), {}, "test")).status, 405)
+  for (let i = 0; i < 60; i++) assert.equal((await chat(post("hello"), {}, "visitor")).status, 200)
+  assert.equal((await chat(post("hello"), {}, "visitor")).status, 429)
+})
+test("Gemini response and outage fallback with mocked network", async (t) => {
+  const env = { GEMINI_API_KEY: "test-only" }
+  const mocked = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ candidates: [{ content: { parts: [{ text: "Hello from a mock" }] } }] }),
+  )
+  const value = await (await chat(post("Hello"), env, "mock")).json()
+  assert.equal(value.mode, "gemini")
+  assert.equal(value.text, "Hello from a mock")
+  mocked.mock.mockImplementation(async () => new Response("unavailable", { status: 503 }))
+  const fallback = await (await chat(post("Yatriko"), env, "mock")).json()
+  assert.equal(fallback.mode, "catalog")
+  assert.equal(fallback.topic, "yatriko")
+})
+
+import { caseInfo } from "../lib/cases"
+import { keyLayout, skills, skillHref } from "../lib/skills"
+import { projectDeck } from "../lib/geometry"
+import { GET as activity } from "../app/api/activity/route"
+import { getProjects } from "../server/projects"
+
+test("every key has a unique shortcut and a reachable destination", () => {
+  assert.equal(keyLayout.length, 15)
+  assert.equal(keyLayout[0], null)
+  assert.equal(keyLayout.at(-1), null)
+  assert.equal(new Set(skills.map((s) => s.code)).size, 13)
+  for (const s of skills) {
+    const url = skillHref(s)
+    if (s.project === "portfolio") assert.equal(url, "/stack?skill=" + s.code)
+    else assert.ok(projects.some((p) => url === "/projects/" + p.id))
+  }
+})
+test("the camera preserves vertical switch travel at both ends of the tilt range", () => {
+  for (const yaw of [-0.455, -0.38, -0.305])
+    for (const pitch of [0.685, 0.77, 0.855]) {
+      const p = projectDeck(yaw, pitch)
+      const [x, y] = p.point(-20, 40, 0)
+      const [a, b] = p.point(-20, 40, 36)
+      assert.equal(a, x)
+      assert.ok(b < y)
+      const [dx, dy] = p.vector(36)
+      const screen = p.point(-20 + dx, 40 + dy, 0)
+      assert.ok(Math.hypot(a - screen[0], b - screen[1]) < 0.0001)
+    }
+})
+test("Prisma list and individual project queries match the case studies and chat links", async () => {
+  const rows = await getProjects()
+  assert.deepEqual(rows, projects)
+  assert.deepEqual(await getProjects("unknown"), [])
+  for (const project of rows) {
+    assert.deepEqual(await getProjects(project.id), [project])
+    assert.ok(caseInfo[project.id].flow.length >= 3)
+    assert.ok(answer(project.title).links?.some((l) => l.url === "/projects/" + project.id))
+  }
+})
+test("activity accepts catalog IDs only, caches timestamps, and tolerates GitHub outages", async (t) => {
+  const date = "2026-05-14T10:30:00Z"
+  const request = (id: string) => activity(new Request("https://example.com/api/activity?id=" + id))
+  const mock = t.mock.method(globalThis, "fetch", async () => Response.json({ pushed_at: date }))
+  assert.equal((await request("other")).status, 404)
+  assert.equal(mock.mock.callCount(), 0)
+  for (let i = 0; i < 2; i++) assert.deepEqual(await (await request("yatriko")).json(), { date })
+  assert.equal(mock.mock.callCount(), 1)
+  mock.mock.mockImplementation(async () => {
+    throw new Error("offline")
+  })
+  assert.deepEqual(await (await request("audio")).json(), { date: null })
+})
