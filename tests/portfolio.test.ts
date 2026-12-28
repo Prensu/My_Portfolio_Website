@@ -64,7 +64,8 @@ test("Gemini response and outage fallback with mocked network", async (t) => {
 })
 
 import { caseInfo } from "../lib/cases"
-import { keyLayout, skills } from "../lib/skills"
+import { keyLayout, skills, stackTools } from "../lib/skills"
+import { examples } from "../lib/examples"
 import { projectDeck } from "../lib/geometry"
 import { GET as activity } from "../app/api/activity/route"
 import { getProjects } from "../server/projects"
@@ -146,4 +147,21 @@ test("chat follows the gallery order and links the AI filter results", () => {
     answer("Show me AI projects").links?.map((link) => link.url),
     projects.filter((p) => caseInfo[p.id].group === "AI").map((p) => p.repo),
   )
+})
+
+test("every stack example has a matching destination and preview", () => {
+  assert.deepEqual(stackTools.map((s) => s.code).sort(), Object.keys(examples).sort())
+  for (const tool of stackTools) {
+    const { project, detail } = examples[tool.code]
+    assert.ok(detail)
+    assert.ok(project === "portfolio" || projects.some((p) => p.id === project))
+    const path = project === "portfolio" ? "public/portfolio.jpg" : `public/work/${project}.webp`
+    assert.ok(readFileSync(path).length > 0)
+  }
+})
+
+test("the assistant can link to the background and interactive stack", () => {
+  assert.match(answer("Where did Prensu intern?").text, /Alpinist Studios/)
+  assert.match(answer("What is his degree?").text, /Tribhuvan University/)
+  assert.equal(answer("What’s his tech stack?").links?.[0].url, "/#stack")
 })

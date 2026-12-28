@@ -1,9 +1,9 @@
-import { Download, Github, Mail } from "lucide-react"
+import { Download, Github, Mail, BriefcaseBusiness, GraduationCap, ArrowUp } from "lucide-react"
 import { Contact } from "./Contact"
 import { Socials } from "./Icons"
 import { Projects } from "./Projects"
-import { SkillIcon } from "./Deck"
-import { skills } from "../lib/skills"
+import { TechStack } from "./TechStack"
+import { Himalayas } from "./Himalayas"
 import { profile, type Project } from "../lib/profile"
 
 export function PortfolioSections({ projects }: { projects: Project[] }) {
@@ -32,21 +32,34 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
               About me<i>.</i>
             </h2>
             <p className="lead">
-              I’m Prensu, an AI/ML engineer and full-stack developer from Lalitpur, Nepal.
+              I’m based in Lalitpur, Nepal. Some of my best project ideas come from the trail.
             </p>
             <p>
-              I build tools that help people find answers in documents and automate repetitive work. I
-              work in Python for machine learning and use TypeScript and React for the interfaces people
-              interact with.
+              I film my treks on a GoPro. When I wanted to remove background noise without
+              re-encoding hours of video, I built <a href="/projects/audio/">Audio Noise Cleaner</a>.
             </p>
-            <p>
-              During my AI/ML internship at Alpinist Studios, I worked on retrieval systems that help
-              language models find relevant information before they answer a question.
-            </p>
-            <p>
-              Away from my desk, I enjoy trekking and filming with my GoPro. Cleaning up the audio from
-              those trips inspired me to build Audio Noise Cleaner.
-            </p>
+            <div className="background">
+              <div>
+                <BriefcaseBusiness aria-hidden="true" />
+                <div>
+                  <h3>AI/ML Intern</h3>
+                  <span>Alpinist Studios</span>
+                  <p>
+                    I tuned document search for chatbots and built a code review assistant
+                    that uses a knowledge graph.
+                  </p>
+                </div>
+                <small>May – Aug 2026</small>
+              </div>
+              <div>
+                <GraduationCap aria-hidden="true" />
+                <div>
+                  <h3>BSc in Computer Science and Information Technology</h3>
+                  <span>Tribhuvan University</span>
+                </div>
+                <small>2026</small>
+              </div>
+            </div>
             <div className="actions">
               <a href={profile.resume} download className="button primary">
                 <Download size={18} />
@@ -71,27 +84,19 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
         <h2 className="section-title" id="stack-title">
           Tech stack<i>.</i>
         </h2>
-        <ul className="tool-grid">
-          {skills.map((skill) => (
-            <li key={skill.code}>
-              <span className="key-icon">
-                <SkillIcon skill={skill} size={27} />
-              </span>
-              <div>
-                <strong>{skill.name}</strong>
-                <small>{skill.label}</small>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <TechStack />
       </section>
       <section className="wrap inside" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
         <Contact />
       </section>
-      <footer className="wrap endbar">
-        <a className="textlink" href="#home">
-          Back to top
-        </a>
+      <footer className="endbar">
+        <Himalayas />
+        <div className="credits">
+          <div className="wrap">
+            <span>© {new Date().getFullYear()} Prensu Dangol</span>
+            <a href="#home">Back to top <ArrowUp size={17} /></a>
+          </div>
+        </div>
       </footer>
     </>
   )

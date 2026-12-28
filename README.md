@@ -6,7 +6,7 @@ A one-page Next.js portfolio built with React, TypeScript, Three.js, Prisma and 
 
 Press a physical shortcut, click a key or tap it on a phone. The mechanical keyboard plays optional switch sounds and displays the shortcut and technology name. Escape clears the selection. Clicking keys never opens a project. The dial toggles sound. The board respects reduced motion and ignores keystrokes while typing a message.
 
-The skill list lives in `lib/skills.ts`. The model uses Three.js matrices in `lib/geometry.ts` and SVG faces in `components/Deck.tsx`. The keyboard and project list are independent.
+The skill list lives in `lib/skills.ts`. The model uses Three.js matrices in `lib/geometry.ts` and SVG faces in `components/Deck.tsx`. The keyboard and project list are independent. The Stack section uses the same icons plus LangChain and Streamlit. Each tool has a project example in `lib/examples.ts`. The share image and portfolio example use `public/portfolio.jpg`, a 1200 × 630 screenshot of the homepage.
 
 ## Develop
 

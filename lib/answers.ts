@@ -45,6 +45,12 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
         { label: "LinkedIn", url: profile.linkedin },
       ],
     }
+  if (/intern(ship)?s?\b|alpinist|work experience|education|university|degree|graduate|studied/.test(s))
+    return {
+      topic: "profile",
+      text: "Prensu completed his BSc in Computer Science and Information Technology at Tribhuvan University in 2026. From May to August 2026, he worked as an AI/ML intern at Alpinist Studios on document retrieval, chatbots and a code review assistant.",
+      links: [{ label: "About Prensu", url: "/#about" }, { label: "View resume", url: profile.resume }],
+    }
   if (/linkedin|linked in/.test(s))
     return {
       topic: "contact",
@@ -118,7 +124,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
     return {
       topic: "stack",
       text: "Prensu uses React, Next.js and TypeScript for the web, Express and FastAPI for APIs, and Python, Keras and TensorFlow for AI work. His projects also use MongoDB, SQLite and FFmpeg.",
-      links: [{ label: "See projects", url: "/#projects" }],
+      links: [{ label: "Explore the tech stack", url: "/#stack" }],
     }
   if (/\b(hi|hey|hello|namaste|about|prensu|who|yourself|you|him|background|what.*do)\b/.test(s))
     return {

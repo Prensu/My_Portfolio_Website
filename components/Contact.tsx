@@ -46,7 +46,7 @@ export function Contact() {
           </a>
         </div>
         <div className="kind">
-          Nepal <span>/</span> <Clock />
+          Lalitpur, Nepal <span>/</span> <Clock />
         </div>
         <div className="confirmation" role="status">
           {feedback}
@@ -69,31 +69,33 @@ export function Contact() {
         }}
       >
         <h3>Write an email</h3>
-        <label>
-          Your name
-          <input
-            required
-            value={name}
-            maxLength={90}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Name"
-            autoComplete="name"
-          />
-        </label>
-        <label>
-          Subject
-          <select value={topic} onChange={(e) => setTopic(e.target.value)}>
-            {["Project inquiry", "Job opportunity", "Question about your work", "Just saying hello"].map(
-              (t) => (
-                <option key={t}>{t}</option>
-              ),
-            )}
-          </select>
-        </label>
+        <div className="draft-fields">
+          <label>
+            Your name
+            <input
+              required
+              value={name}
+              maxLength={90}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Name"
+              autoComplete="name"
+            />
+          </label>
+          <label>
+            Subject
+            <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+              {["Project inquiry", "Job opportunity", "Question about your work", "Just saying hello"].map(
+                (t) => (
+                  <option key={t}>{t}</option>
+                ),
+              )}
+            </select>
+          </label>
+        </div>
         <label>
           Message
           <textarea
-            rows={4}
+            rows={3}
             maxLength={1200}
             placeholder="What would you like to discuss?"
             value={message}

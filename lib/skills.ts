@@ -12,6 +12,8 @@ import {
   siFastapi,
   siPrisma,
   siTensorflow,
+  siLangchain,
+  siStreamlit,
 } from "simple-icons"
 export type Skill = {
   name: string
@@ -40,3 +42,10 @@ export const skills = [
   key(siTensorflow, "#f58413", "K", "Machine learning"),
 ]
 export const keyLayout = [null, ...skills, null]
+
+// The stack also shows tools outside the physical keyboard layout.
+export const stackTools = [
+  ...skills,
+  key(siLangchain, "#236054", "L", "Document retrieval"),
+  key(siStreamlit, "#ff4141", "U", "Interactive apps"),
+]
