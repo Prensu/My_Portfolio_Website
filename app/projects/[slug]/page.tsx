@@ -4,7 +4,7 @@ import { Github, Globe2, List, FileCode2 } from "lucide-react"
 import { getProjects } from "../../../server/projects"
 import { caseInfo } from "../../../lib/cases"
 import { Activity } from "../../../components/Projects"
-import { Artwork } from "../../../components/Artwork"
+import { ProjectPreview } from "../../../components/ProjectPreview"
 import { projects } from "../../../lib/profile"
 export function generateStaticParams() {
   return projects.map(({ id }) => ({ slug: id }))
@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         </div>
-        <Artwork id={p.id} />
+        <ProjectPreview id={p.id} title={p.title} />
       </div>
       <div className="study">
         <h2>{data.focus}</h2>

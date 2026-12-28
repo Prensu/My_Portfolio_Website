@@ -4,7 +4,7 @@ export const catalog = [
     id: "yatriko",
     title: "Yatriko Gears",
     kind: "Full-stack commerce",
-    summary: "A trekking store where customers can rent gear and buy supplies in the same order.",
+    summary: "Rent a tent by the night and buy supplies in the same checkout. The store checks availability for each trip.",
     story:
       "A sleeping bag costs more to rent for a week than for a night. A pair of socks costs the same either way. I built one checkout that handles both rules, plus a separate dashboard for the team managing the gear.",
     detail:
@@ -15,10 +15,25 @@ export const catalog = [
     published: true,
   },
   {
+    id: "blazibyte",
+    title: "Blazibyte",
+    kind: "Agency website",
+    summary:
+      "A video portfolio for a Lalitpur agency where clients can browse campaigns by format and request a quote.",
+    story:
+      "I used a shared React component system for the agency’s pages. Keeping the motion and typography consistent helped each service feel like part of the same site.",
+    detail:
+      "React Router handles navigation and Framer Motion animates the page elements. The form uses Zod for validation, including Nepali phone formats.",
+    stack: "React, TypeScript, Vite, Tailwind CSS, Framer Motion, Zod",
+    repo: "Blazibyte",
+    demo: "https://blazibyte.com.np",
+    published: true,
+  },
+  {
     id: "review",
     title: "AI Code Reviewer",
     kind: "Developer tools",
-    summary: "A Python code reviewer that pairs language model feedback with static analysis.",
+    summary: "Review Python files, diffs or entire repositories. Each finding points back to a verified line of code.",
     story:
       "A good review should point to a real line of code. I built a pipeline that checks every reference, combines duplicate findings and lets fixed rules decide whether to approve a change, comment or request edits.",
     detail:
@@ -29,10 +44,24 @@ export const catalog = [
     published: true,
   },
   {
+    id: "docchat",
+    title: "DocChat",
+    kind: "Document AI",
+    summary: "Ask questions about uploaded documents and check the answer against the passages that support it.",
+    story:
+      "A table buried deep in a report can change the answer to a question. I built a retrieval pipeline that checks the scope of the question before searching the document, then verifies the answer against the source.",
+    detail:
+      "Docling parses documents into Markdown. LangChain and ChromaDB combine keyword and embedding search. LangGraph coordinates the research and verification steps behind a FastAPI service.",
+    stack: "Python, LangGraph, LangChain, ChromaDB, FastAPI",
+    repo: "DocChat-Multi-Agent-RAG",
+    demo: null,
+    published: true,
+  },
+  {
     id: "audio",
     title: "Audio Noise Cleaner",
     kind: "Media processing",
-    summary: "A tool for cleaning up noisy GoPro audio while keeping the original video intact.",
+    summary: "Remove hiss and hum from GoPro footage without re-encoding the video or losing its telemetry.",
     story:
       "I wanted to clean up my GoPro recordings without re-encoding hours of footage. I built resumable uploads so a dropped connection doesn’t mean starting over with a large video.",
     detail:
@@ -46,7 +75,7 @@ export const catalog = [
     id: "digits",
     title: "Handwritten Digit Recognizer",
     kind: "Machine learning",
-    summary: "A small neural network that reads handwritten digits from uploaded images.",
+    summary: "Upload a handwritten number to see how a neural network trained on 37,800 images identifies the digit.",
     story:
       "A handwritten seven looks different on every page. I trained a convolutional neural network in Keras on 37,800 digit images and held back 4,200 more for validation.",
     detail:
@@ -54,35 +83,6 @@ export const catalog = [
     stack: "Python, Keras, TensorFlow, Streamlit",
     repo: "Handwritten_Digit_Recognizer_Using_CNN",
     demo: null,
-    published: true,
-  },
-  {
-    id: "docchat",
-    title: "DocChat",
-    kind: "Document AI",
-    summary: "A document assistant that checks its answers against the passages it retrieved.",
-    story:
-      "A table buried deep in a report can change the answer to a question. I built a retrieval pipeline that checks the scope of the question before searching the document, then verifies the answer against the source.",
-    detail:
-      "Docling parses documents into Markdown. LangChain and ChromaDB combine keyword and embedding search. LangGraph coordinates the research and verification steps behind a FastAPI service.",
-    stack: "Python, LangGraph, LangChain, ChromaDB, FastAPI",
-    repo: "DocChat-Multi-Agent-RAG",
-    demo: null,
-    published: true,
-  },
-  {
-    id: "blazibyte",
-    title: "Blazibyte",
-    kind: "Agency website",
-    summary:
-      "A responsive site for a creative agency in Lalitpur, with animated page transitions and a locally validated contact form.",
-    story:
-      "I used a shared React component system for the agency’s pages. Keeping the motion and typography consistent helped each service feel like part of the same site.",
-    detail:
-      "React Router handles navigation and Framer Motion animates the page elements. The form uses Zod for validation, including Nepali phone formats.",
-    stack: "React, TypeScript, Vite, Tailwind CSS, Framer Motion, Zod",
-    repo: "Blazibyte",
-    demo: "https://blazibyte.com.np",
     published: true,
   },
 ]

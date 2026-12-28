@@ -27,7 +27,13 @@ The portfolio guide answers from the public catalog and remembers recent message
 
 ## Design
 
-[Safal Kumar Shrestha](https://www.safalkumarshrestha.com.np/) inspired the typography and case studies. [Txema Albero](https://txemaalbero.com/) and [his portfolio project](https://github.com/Txemalon/3d-portfolio) inspired the keyboard. The keyboard model, illustrations and sound synthesis were created for this portfolio. Technology marks come from Simple Icons and interface icons from Lucide.
+[Safal Kumar Shrestha](https://www.safalkumarshrestha.com.np/) inspired the typography and case studies. [Txema Albero](https://txemaalbero.com/) and [his portfolio project](https://github.com/Txemalon/3d-portfolio) inspired the keyboard. The keyboard model and sound synthesis were created for this portfolio. The project gallery takes inspiration from [Brittany Chiang’s featured projects](https://github.com/bchiang7/v4) and [developerFolio](https://github.com/saadpasta/developerFolio). Technology marks come from Simple Icons and interface icons from Lucide.
+
+## Project screenshots
+
+The gallery and case studies share the screens listed in `lib/cases.ts`. Store WebP captures in `public/work`, with the desktop image first and the optional phone image named `<id>-mobile.webp`. The viewer supports the arrow keys and Escape. The Live filter uses the demo links in `prisma/catalog.ts`.
+
+Yatriko Gears, Blazibyte and AI Code Reviewer were captured on their public deployments. DocChat, Audio Noise Cleaner and Handwritten Digit Recognizer were captured from local runs of their project code.
 
 ## Publish to prensu.com.np
 

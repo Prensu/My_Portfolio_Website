@@ -1,19 +1,21 @@
 "use client"
 import { useEffect, useState } from "react"
-import { Github } from "lucide-react"
-import { Artwork } from "./Artwork"
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react"
+import { ProjectPreview } from "./ProjectPreview"
 import { caseInfo } from "../lib/cases"
 import type { Project } from "../lib/profile"
 
 export function Projects({ list }: { list: Project[] }) {
   const [group, setGroup] = useState("All")
-  const shown = list.filter((p) => group === "All" || caseInfo[p.id].group === group)
+  const shown = list.filter((p) =>
+    group === "Live" ? Boolean(p.demo) : group === "All" || caseInfo[p.id].group === group,
+  )
   return (
     <>
-      <div className="filters" aria-label="Filter projects">
-        {["All", "Web", "AI", "Tools"].map((name) => (
+      <div className="filters" role="group" aria-label="Filter projects">
+        {["All", "Live", "Web", "AI", "Tools"].map((name) => (
           <button key={name} aria-pressed={group === name} onClick={() => setGroup(name)}>
-            {name}
+            {name === "Live" && <i aria-hidden="true" />}{name}
           </button>
         ))}
         <span aria-live="polite">
@@ -22,19 +24,29 @@ export function Projects({ list }: { list: Project[] }) {
       </div>
       <div className="gallery" key={group}>
         {shown.map((p, i) => (
-          <a
-            href={"/projects/" + p.id}
-            className="project"
-            key={p.id}
-            style={{ animationDelay: i * 55 + "ms" }}
-          >
-            <Artwork id={p.id} />
+          <article className="project" key={p.id} style={{ animationDelay: i * 55 + "ms" }}>
+            <ProjectPreview id={p.id} title={p.title} />
             <div className="kind">
               {p.kind} <span>/</span> {caseInfo[p.id].year}
             </div>
-            <h3>{p.title}</h3>
+            <h3>
+              <a href={"/projects/" + p.id}>{p.title}</a>
+            </h3>
             <p>{p.summary}</p>
-          </a>
+            <div className="project-links">
+              <a className="case-link" href={"/projects/" + p.id}>
+                Case study <ArrowRight size={16} />
+              </a>
+              {p.demo && (
+                <a href={p.demo} target="_blank" rel="noreferrer">
+                  {p.id === "review" ? "Live demo" : "Visit site"} <ArrowUpRight size={17} />
+                </a>
+              )}
+              <a href={p.repo} aria-label={p.title + " on GitHub"} target="_blank" rel="noreferrer">
+                <Github size={17} /> GitHub
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     </>

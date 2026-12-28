@@ -1,3 +1,4 @@
+import { caseInfo } from "./cases"
 import { projects, profile } from "./profile"
 export type Topic = "profile" | "work" | "stack" | "contact" | "resume" | string
 export type Answer = { text: string; topic: Topic; links?: { label: string; url: string }[] }
@@ -14,14 +15,14 @@ const projectLinks = projects.map((p) => ({ label: p.title, url: p.repo }))
 export function answer(message: string, topic: Topic = "profile"): Answer {
   const s = message.toLowerCase().trim().replace(/[’]/g, "'")
   const named = projects.find((p) => subjects[p.id]?.test(s))
-  const order = s.match(/\b(first|second|third|fourth|last)\b/)?.[1]
+  const order = s.match(/\b(first|second|third|fourth|fifth|last)\b/)?.[1]
   const previous = projects.find((p) => p.id === topic)
   const project =
     named ??
     (order === "last"
       ? projects.at(-1)
       : order
-        ? projects[["first", "second", "third", "fourth"].indexOf(order)]
+        ? projects[["first", "second", "third", "fourth", "fifth"].indexOf(order)]
         : undefined)
   const followup = project || previous
   if (/\b(resum[eé]|r[eé]sum[eé]|cv)\b/.test(s))
@@ -60,8 +61,8 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
   if (/\b(ai|ml|machine learning) (projects?|work|tools?)\b/.test(s) && !named)
     return {
       topic: "work",
-      text: "Try AI Code Reviewer for Python code analysis or Handwritten Digit Recognizer for computer vision. Yatriko Gears also includes a Gemini chat assistant.",
-      links: [projectLinks[1], projectLinks[3], projectLinks[0]],
+      text: "Try AI Code Reviewer for Python, DocChat for document research or Handwritten Digit Recognizer for computer vision.",
+      links: projectLinks.filter((_, i) => caseInfo[projects[i].id].group === "AI"),
     }
   if (
     !project &&
@@ -69,7 +70,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
   )
     return {
       topic: "work",
-      text: "Prensu’s projects include Yatriko Gears, AI Code Reviewer, Audio Noise Cleaner, Handwritten Digit Recognizer, DocChat and Blazibyte. Ask about any of them, or open the source below.",
+      text: "Prensu’s projects include Yatriko Gears, Blazibyte, AI Code Reviewer, DocChat, Audio Noise Cleaner and Handwritten Digit Recognizer. Ask about any of them, or open the source below.",
       links: projectLinks,
     }
   const stack =

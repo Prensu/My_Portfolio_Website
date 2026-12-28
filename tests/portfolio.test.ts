@@ -127,3 +127,23 @@ test("activity accepts catalog IDs only, caches timestamps, and tolerates GitHub
   })
   assert.deepEqual(await (await request("audio")).json(), { date: null })
 })
+
+test("each case study has a desktop cover and valid WebP screenshots", () => {
+  for (const { id } of projects) {
+    const { screens } = caseInfo[id]
+    assert.equal(screens[0].file, id)
+    for (const { file, alt, label } of screens) {
+      assert.ok(alt && label)
+      const image = readFileSync(`public/work/${file}.webp`)
+      assert.equal(image.toString("ascii", 8, 12), "WEBP")
+    }
+  }
+})
+
+test("chat follows the gallery order and links the AI filter results", () => {
+  assert.equal(answer("Tell me about the second one").topic, projects[1].id)
+  assert.deepEqual(
+    answer("Show me AI projects").links?.map((link) => link.url),
+    projects.filter((p) => caseInfo[p.id].group === "AI").map((p) => p.repo),
+  )
+})

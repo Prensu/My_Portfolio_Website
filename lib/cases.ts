@@ -1,6 +1,7 @@
 export const caseInfo: Record<
   string,
   {
+    screens: { file: string; label: string; alt: string }[]
     group: string
     flow: string[]
     focus: string
@@ -11,6 +12,11 @@ export const caseInfo: Record<
   }
 > = {
   yatriko: {
+    screens: [
+      { file: "yatriko", label: "Storefront", alt: "Yatriko Gears homepage with a tent overlooking the mountains at sunset" },
+      { file: "yatriko-mobile", label: "Mobile storefront", alt: "Mobile view of the camping gear store" },
+      { file: "yatriko-rentals", label: "Rental catalog", alt: "Camping gear with nightly rental rates and availability" },
+    ],
     group: "Web",
     year: "2026",
     flow: ["Cart", "Date check", "Inventory", "Total"],
@@ -21,6 +27,9 @@ export const caseInfo: Record<
     link: "Read pricing tests",
   },
   review: {
+    screens: [
+      { file: "review", label: "Python review workspace", alt: "Review settings and a Python snippet calculating gear rental costs" },
+    ],
     group: "AI",
     year: "2026",
     flow: ["Diff", "Analysis", "Checks", "Verdict"],
@@ -31,6 +40,9 @@ export const caseInfo: Record<
     link: "See evaluation cases",
   },
   audio: {
+    screens: [
+      { file: "audio", label: "Audio cleanup settings", alt: "An uploaded WAV file with noise reduction and export settings" },
+    ],
     group: "Tools",
     year: "2026",
     flow: ["Upload", "Denoise", "Sync", "Remux"],
@@ -41,6 +53,9 @@ export const caseInfo: Record<
     link: "See GoPro tests",
   },
   digits: {
+    screens: [
+      { file: "digits", label: "Digit prediction", alt: "The trained model correctly classifies an uploaded handwritten seven" },
+    ],
     group: "AI",
     year: "2025",
     flow: ["Image", "Resize", "Normalize", "Predict"],
@@ -51,6 +66,9 @@ export const caseInfo: Record<
     link: "Explore training code",
   },
   docchat: {
+    screens: [
+      { file: "docchat", label: "Document workspace", alt: "DocChat upload panel and chat with a verification report" },
+    ],
     group: "AI",
     year: "2026",
     flow: ["Parse", "Retrieve", "Answer", "Verify"],
@@ -61,6 +79,11 @@ export const caseInfo: Record<
     link: "Read the architecture",
   },
   blazibyte: {
+    screens: [
+      { file: "blazibyte", label: "Agency homepage", alt: "Blazibyte’s homepage featuring a reel of its video work" },
+      { file: "blazibyte-mobile", label: "Mobile homepage", alt: "Blazibyte’s introduction and contact options on a phone" },
+      { file: "blazibyte-work", label: "Video portfolio", alt: "Client campaigns organized by video format" },
+    ],
     group: "Web",
     year: "2026",
     flow: ["Routes", "Content", "Forms", "Validation"],
