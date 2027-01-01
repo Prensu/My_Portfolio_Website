@@ -23,19 +23,18 @@ export function Contact() {
     <div className="contact">
       <div>
         <h2 className="section-title" id="contact-title">
-          Let’s talk<i>.</i>
+          Get in touch
         </h2>
-        <p className="lead">Have a project in mind, a role to discuss or a question about my work?</p>
+        <p className="lead">Email me about a role, a project or a question about my work.</p>
+        <div className="email">
+          <span className="email-label">Email</span>
+          <a href={"mailto:" + profile.email}>{profile.email}</a>
+          <button type="button" className="copy" onClick={() => copy(profile.email)}>
+            {feedback === "Email copied" ? <Check size={16} /> : <Copy size={16} />}
+            {feedback === "Email copied" ? "Copied" : "Copy email"}
+          </button>
+        </div>
         <div className="addresses">
-          <div>
-            <a href={"mailto:" + profile.email}>
-              <Mail size={19} />
-              {profile.email}
-            </a>
-            <button className="icon" onClick={() => copy(profile.email)} aria-label="Copy email">
-              {feedback === "Email copied" ? <Check size={18} /> : <Copy size={18} />}
-            </button>
-          </div>
           <a href={profile.github} target="_blank" rel="noreferrer">
             <Github size={19} />
             GitHub
@@ -46,7 +45,7 @@ export function Contact() {
           </a>
         </div>
         <div className="kind">
-          Lalitpur, Nepal <span>/</span> <Clock />
+          Lalitpur, Nepal <span aria-hidden="true">·</span> <Clock />
         </div>
         <div className="confirmation" role="status">
           {feedback}
@@ -54,6 +53,8 @@ export function Contact() {
       </div>
       <form
         className="compose"
+        aria-labelledby="draft-title"
+        aria-describedby="draft-note"
         onChange={() => setReady(false)}
         onSubmit={(e) => {
           e.preventDefault()
@@ -68,7 +69,11 @@ export function Contact() {
             encodeURIComponent(body)
         }}
       >
-        <h3>Write an email</h3>
+        <h3 id="draft-title">Draft an email</h3>
+        <p className="draft-note" id="draft-note">
+          This form doesn’t send anything. It opens a draft addressed to me in your email app, and
+          you send it from there.
+        </p>
         <div className="draft-fields">
           <label>
             Your name
@@ -106,7 +111,7 @@ export function Contact() {
         <div className="actions">
           <button className="button primary" type="submit" disabled={!name.trim() || !message.trim()}>
             <Mail size={18} />
-            Open email app
+            Open draft in email app
           </button>
           {ready && (
             <button type="button" className="textlink" onClick={() => copy(body)}>
@@ -114,11 +119,9 @@ export function Contact() {
             </button>
           )}
         </div>
-        <small>
-          {ready
-            ? "If your email app didn’t open, copy your message and email me directly."
-            : "You’ll review the draft in your email app before sending."}
-        </small>
+        {ready && (
+          <small>If your email app didn’t open, copy your message and email me directly.</small>
+        )}
       </form>
     </div>
   )

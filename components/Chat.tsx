@@ -115,19 +115,15 @@ export function Chat() {
       <button
         ref={toggle}
         className="chat-toggle"
-        aria-label={open ? "Close assistant" : "Ask about Prensu"}
         aria-expanded={open}
         aria-controls="chat-panel"
         onClick={() => (open ? close() : setOpen(true))}
       >
-        {open ? (
-          <X size={26} />
-        ) : (
-          <>
-            <span className="chat-hint">Ask me</span>
-            <Bubbles />
-          </>
-        )}
+        {open ? <X size={18} aria-hidden="true" /> : <Bubbles />}
+        <span className="chat-label">
+          {open ? "Close" : "Ask"}
+          <span className="sr-only"> the portfolio assistant</span>
+        </span>
       </button>
       {open && (
         <div id="chat-panel" role="dialog" aria-label="Ask about Prensu">

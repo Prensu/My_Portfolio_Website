@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react"
 import { Sun, Moon, Download, Menu, X } from "lucide-react"
 import { profile } from "../lib/profile"
+import { Chat } from "./Chat"
 const navigation = ["Home", "Projects", "About", "Stack", "Contact"]
 
 export function Header() {
@@ -48,7 +49,7 @@ export function Header() {
     <header>
       <div className="wrap header">
         <a href="/#home" className="brand" onClick={() => setMenu(false)}>
-          <img src="/prensu.jpg" alt="" height="48" width="48" />
+          <img src="/prensu.jpg" alt="" height="32" width="32" />
           Prensu Dangol
         </a>
         <nav className={menu ? "open-menu" : ""} aria-label="Portfolio" id="nav">
@@ -67,16 +68,17 @@ export function Header() {
           })}
         </nav>
         <div className="utilities">
+          <Chat />
           <button
             onClick={theme}
             className="icon"
             aria-label={dark ? "Use light theme" : "Use dark theme"}
           >
-            {dark ? <Sun size={21} /> : <Moon size={21} />}
+            {dark ? <Sun size={19} /> : <Moon size={19} />}
           </button>
           <a className="resume" href={profile.resume} download>
-            <Download size={17} />
-            Resume
+            <Download size={16} aria-hidden="true" />
+            <span className="resume-label">Résumé</span>
           </a>
           <button
             className="icon mobile"

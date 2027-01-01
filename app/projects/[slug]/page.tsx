@@ -3,8 +3,8 @@ import { notFound } from "next/navigation"
 import { Github, Globe2, List, FileCode2 } from "lucide-react"
 import { getProjects } from "../../../server/projects"
 import { caseInfo } from "../../../lib/cases"
-import { Activity } from "../../../components/Projects"
-import { ProjectPreview } from "../../../components/ProjectPreview"
+import { Activity, Example } from "../../../components/Projects"
+import { ProjectPreview, ScreenButton } from "../../../components/ProjectPreview"
 import { projects } from "../../../lib/profile"
 export function generateStaticParams() {
   return projects.map(({ id }) => ({ slug: id }))
@@ -23,6 +23,7 @@ export default async function ProjectPage({ params }: Props) {
   const data = caseInfo[p.id],
     next = projects[(projects.findIndex((item) => item.id === slug) + 1) % projects.length]
   const diagram = data.screens.find((screen) => screen.diagram)
+  const diagramIndex = diagram ? data.screens.indexOf(diagram) : -1
   return (
     <article className="wrap inside detail">
       <div className="inline-title">
@@ -35,7 +36,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="feature">
         <div>
           <div className="kind">
-            {p.kind} <span>/</span> {data.year}
+            {p.kind} <span aria-hidden="true">·</span> {data.year}
           </div>
           <h1>
             {p.title}
@@ -56,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         </div>
-        <ProjectPreview id={p.id} title={p.title} />
+        <ProjectPreview id={p.id} title={p.title} variant="case" />
       </div>
       <div className="study">
         <h2>{data.focus}</h2>
@@ -69,8 +70,9 @@ export default async function ProjectPage({ params }: Props) {
               <li key={s}>{s}</li>
             ))}
           </ol>
-          <h3>Behind the code</h3>
+          <h3>{p.id === "lending-policy-assistant" ? "The citation check" : "Behind the code"}</h3>
           <p>{data.proof}</p>
+          <Example id={p.id} />
           <a className="textlink" href={p.repo + "/" + data.path} target="_blank" rel="noreferrer">
             <FileCode2 size={19} />
             {data.link}
@@ -109,9 +111,21 @@ export default async function ProjectPage({ params }: Props) {
               Open full-size diagram ↗
             </a>
           </div>
-          <a href={`/work/${diagram.file}.webp`} target="_blank" rel="noreferrer">
-            <img src={`/work/${diagram.file}.webp`} alt={diagram.alt} loading="lazy" />
-          </a>
+          <ScreenButton
+            id={p.id}
+            index={diagramIndex}
+            className="diagram"
+            label={"Open the " + diagram.label + " diagram in the viewer"}
+          >
+            <img
+              src={`/work/${diagram.file}.webp`}
+              alt={diagram.alt}
+              width={diagram.w}
+              height={diagram.h}
+              loading="lazy"
+              decoding="async"
+            />
+          </ScreenButton>
         </section>
       )}
       <Link href={"/projects/" + next.id} className="next-case">

@@ -4,7 +4,14 @@ export type ProjectFilter = (typeof filters)[number]
 export const caseInfo: Record<
   string,
   {
-    screens: { file: string; label: string; alt: string; diagram?: boolean }[]
+    // The first screen is the cover. Sizes are the WebP's pixel dimensions.
+    screens: { file: string; label: string; alt: string; w: number; h: number; diagram?: boolean }[]
+    // Source-pixel regions [x, y, width, height] of the cover for the featured slot.
+    crop?: { wide: number[]; narrow: number[] }
+    // A short explanation for when this project leads the gallery.
+    pitch?: string
+    // A worked example with fictional inputs.
+    example?: { caption: string; rows: [string, string][] }
     group: Exclude<ProjectFilter, "All">
     flow: string[]
     focus: string
@@ -16,24 +23,35 @@ export const caseInfo: Record<
 > = {
   "lending-policy-assistant": {
     screens: [
-      { file: "lending-policy-assistant", label: "Role selection", alt: "The lending assistant offers employee and customer views." },
-      { file: "lending-pipeline", label: "RAG pipeline", alt: "Docling and PyMuPDF feed a searchable SQLite database. The main agent delegates policy questions to a research agent that retrieves clauses and checks citations.", diagram: true },
-      { file: "lending-employee", label: "Employee chat", alt: "The employee view suggests questions about loan limits and policy changes." },
+      { file: "lending-employee", label: "Employee chat", alt: "The employee view suggests questions about loan limits and policy changes.", w: 1520, h: 998 },
+      { file: "lending-policy-assistant", label: "Role selection", alt: "The lending assistant offers employee and customer views.", w: 1520, h: 998 },
+      { file: "lending-pipeline", label: "RAG pipeline", alt: "Docling and PyMuPDF feed a searchable SQLite database. The main agent delegates policy questions to a research agent that retrieves clauses and checks citations.", w: 1912, h: 1606, diagram: true },
     ],
+    crop: { wide: [140, 0, 1240, 680], narrow: [150, 0, 660, 520] },
+    pitch:
+      "A policy can change while an application is under review. I built a tool that looks up the rule for that date and points staff to the clause or memo they can check.",
     group: "AI",
     year: "2026",
     flow: ["Question", "Research", "Sources", "Citation check"],
-    focus: "Which lending rule applied on the application date?",
+    focus: "Which lending rule applied when someone submitted their application?",
     proof:
-      "The citation check compares references in the answer with those returned by the tools. It flags missing or unknown citations. Employees can then read the source to check the interpretation.",
+      "Before an answer reaches staff, a citation check compares the references in it with the sources the research tools returned. It flags a citation that is missing or that no tool returned. It doesn’t decide whether a clause supports the answer, so staff still read the cited source to check the interpretation.",
     path: "blob/main/backend/src/agents/research_agent/citations.py",
     link: "Read the citation checks",
   },
   "loan-quote-assistant": {
     screens: [
-      { file: "loan-quote-assistant", label: "Sample loan question", alt: "Loan types and an example question about a 36-month personal loan." },
-      { file: "quote-agent", label: "Agent loop", alt: "The model requests tools, Python validates inputs and returns results, and the agent checks for stopping conditions.", diagram: true },
+      { file: "loan-quote-assistant", label: "Sample loan question", alt: "Loan types and an example question about a 36-month personal loan.", w: 1520, h: 998 },
+      { file: "quote-agent", label: "Agent loop", alt: "The model requests tools, Python validates inputs and returns results, and the agent checks for stopping conditions.", w: 1900, h: 1211, diagram: true },
     ],
+    example: {
+      caption: "Fictional example: a personal loan of 600,000 at 14% a year",
+      rows: [
+        ["36 months", "20,506.58 a month"],
+        ["48 months", "16,395.89 a month"],
+        ["72 months", "Over the 60-month limit"],
+      ],
+    },
     group: "AI",
     year: "2026",
     flow: ["Request", "Rate lookup", "Limits", "Estimate"],
@@ -45,10 +63,13 @@ export const caseInfo: Record<
   },
   "shikali-threads": {
     screens: [
-      { file: "shikali-threads", label: "Storefront", alt: "The Shikali Threads storefront highlights new arrivals." },
-      { file: "shikali-mobile", label: "Mobile storefront", alt: "New arrivals and the latest collection on a phone." },
-      { file: "shikali-collection", label: "Collection", alt: "Clothing catalog with search, category filters and price sorting." },
+      { file: "shikali-collection", label: "Collection", alt: "Clothing catalog with search, category and type filters, and price sorting.", w: 2048, h: 1280 },
+      { file: "shikali-threads", label: "Storefront", alt: "The Shikali Threads storefront highlights new arrivals.", w: 2048, h: 1280 },
+      { file: "shikali-mobile", label: "Mobile storefront", alt: "New arrivals and the latest collection on a phone.", w: 624, h: 1350 },
     ],
+    crop: { wide: [150, 340, 1780, 940], narrow: [170, 380, 820, 640] },
+    pitch:
+      "The collection page starts from the full catalog, applies the search term and the category and type filters together, then sorts what’s left by price. The cart tracks each size separately, so two sizes of the same shirt stay two lines.",
     group: "Web dev",
     year: "2026",
     flow: ["Browse", "Choose size", "Cart", "Checkout"],
@@ -60,9 +81,9 @@ export const caseInfo: Record<
   },
   yatriko: {
     screens: [
-      { file: "yatriko", label: "Storefront", alt: "Yatriko Gears homepage with a tent overlooking the mountains at sunset" },
-      { file: "yatriko-mobile", label: "Mobile storefront", alt: "Mobile view of the camping gear store" },
-      { file: "yatriko-rentals", label: "Rental catalog", alt: "Camping gear with nightly rental rates and availability" },
+      { file: "yatriko", label: "Storefront", alt: "Yatriko Gears homepage with a tent overlooking the mountains at sunset", w: 2040, h: 1275 },
+      { file: "yatriko-mobile", label: "Mobile storefront", alt: "Mobile view of the camping gear store", w: 780, h: 1688 },
+      { file: "yatriko-rentals", label: "Rental catalog", alt: "Camping gear with nightly rental rates and availability", w: 2040, h: 1275 },
     ],
     group: "Web dev",
     year: "2026",
@@ -75,7 +96,7 @@ export const caseInfo: Record<
   },
   review: {
     screens: [
-      { file: "review", label: "Python review workspace", alt: "Review settings and a Python snippet calculating gear rental costs" },
+      { file: "review", label: "Python review workspace", alt: "Review settings and a Python snippet calculating gear rental costs", w: 1815, h: 1236 },
     ],
     group: "AI",
     year: "2026",
@@ -88,7 +109,7 @@ export const caseInfo: Record<
   },
   audio: {
     screens: [
-      { file: "audio", label: "Audio cleanup settings", alt: "An uploaded WAV file with noise reduction and export settings" },
+      { file: "audio", label: "Audio cleanup settings", alt: "An uploaded WAV file with noise reduction and export settings", w: 1924, h: 1644 },
     ],
     group: "Web dev",
     year: "2026",
@@ -101,7 +122,7 @@ export const caseInfo: Record<
   },
   digits: {
     screens: [
-      { file: "digits", label: "Digit prediction", alt: "The trained model correctly classifies an uploaded handwritten seven" },
+      { file: "digits", label: "Digit prediction", alt: "The trained model correctly classifies an uploaded handwritten seven", w: 1720, h: 1368 },
     ],
     group: "AI",
     year: "2025",
@@ -114,7 +135,7 @@ export const caseInfo: Record<
   },
   docchat: {
     screens: [
-      { file: "docchat", label: "Document workspace", alt: "DocChat upload panel and chat with a verification report" },
+      { file: "docchat", label: "Document workspace", alt: "DocChat upload panel and chat with a verification report", w: 1800, h: 1185 },
     ],
     group: "AI",
     year: "2026",
@@ -127,9 +148,9 @@ export const caseInfo: Record<
   },
   blazibyte: {
     screens: [
-      { file: "blazibyte", label: "Agency homepage", alt: "Blazibyte’s homepage featuring a reel of its video work" },
-      { file: "blazibyte-mobile", label: "Mobile homepage", alt: "Blazibyte’s introduction and contact options on a phone" },
-      { file: "blazibyte-work", label: "Video portfolio", alt: "Client campaigns organized by video format" },
+      { file: "blazibyte", label: "Agency homepage", alt: "Blazibyte’s homepage featuring a reel of its video work", w: 2040, h: 1275 },
+      { file: "blazibyte-mobile", label: "Mobile homepage", alt: "Blazibyte’s introduction and contact options on a phone", w: 780, h: 1688 },
+      { file: "blazibyte-work", label: "Video portfolio", alt: "Client campaigns organized by video format", w: 2040, h: 1275 },
     ],
     group: "Web dev",
     year: "2026",
