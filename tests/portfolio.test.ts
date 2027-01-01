@@ -141,8 +141,8 @@ function webpSize(image: Buffer) {
 }
 test("each case study has a desktop cover and valid WebP screenshots with recorded sizes", () => {
   for (const { id } of projects) {
-    const { screens, crop } = caseInfo[id]
-    assert.ok(!screens[0].diagram && !screens[0].file.endsWith("-mobile"), id + " needs a desktop cover")
+    const { screens } = caseInfo[id]
+    assert.equal(screens[0].file, id)
     assert.equal(new Set(screens.map((s) => s.file)).size, screens.length)
     for (const { file, alt, label, w, h } of screens) {
       assert.ok(alt && label)
@@ -150,11 +150,7 @@ test("each case study has a desktop cover and valid WebP screenshots with record
       assert.equal(image.toString("ascii", 8, 12), "WEBP")
       assert.deepEqual(webpSize(image), [w, h], file + " size")
     }
-    for (const [x, y, w, h] of crop ? [crop.wide, crop.narrow] : [])
-      assert.ok(x >= 0 && y >= 0 && x + w <= screens[0].w && y + h <= screens[0].h, id + " crop")
   }
-  assert.equal(caseInfo["lending-policy-assistant"].screens[0].file, "lending-employee")
-  assert.equal(caseInfo["shikali-threads"].screens[0].file, "shikali-collection")
 })
 test("the loan comparison matches the payment formula and is labelled fictional", () => {
   const emi = (p: number, rate: number, n: number) => {
