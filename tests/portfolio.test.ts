@@ -197,7 +197,7 @@ test("AI opens first and Web dev accounts for every other project", () => {
   assert.deepEqual(group("AI").map((p) => p.id), [
     "lending-policy-assistant", "loan-quote-assistant", "review", "docchat", "digits",
   ])
-  assert.deepEqual(group("Web dev").map((p) => p.id), ["shikali-threads", "yatriko", "blazibyte", "audio"])
+  assert.deepEqual(group("Web dev").map((p) => p.id), ["yatriko", "blazibyte", "shikali-threads", "audio"])
   assert.deepEqual(answer("Show me Web dev projects").links?.map((l) => l.url), group("Web dev").map((p) => p.repo))
   assert.equal(answer("How does lending policy RAG work?").topic, "lending-policy-assistant")
   assert.equal(answer("Explain loan quotes").topic, "loan-quote-assistant")
