@@ -26,28 +26,20 @@ export function ScreenButton({ id, index, className, children, label }: Detail &
   )
 }
 
-// Maps a source-pixel region of the cover onto a box with the same proportions.
-function region(w: number, [x, y, cw, ch]: number[]) {
-  return {
-    "--ratio": `${cw} / ${ch}`,
-    "--zoom": `${(w / cw) * 100}%`,
-    "--x": `${(-x / cw) * 100}%`,
-    "--y": `${(-y / cw) * 100}%`,
-  }
-}
-
 export function ProjectPreview({
   id,
   title,
-  variant = "thumb",
+  variant = "card",
 }: {
   id: string
   title: string
-  variant?: "feature" | "thumb" | "case"
+  variant?: "card" | "case"
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
-  const { screens, crop } = caseInfo[id]
+  const { screens } = caseInfo[id]
+  const mobile = screens.find((screen) => screen.file.endsWith("-mobile"))
+  const diagram = screens.find((screen) => screen.diagram)
   const cover = screens[0]
   const current = screens[index]
   const step = (delta: number) => setIndex((i) => (i + delta + screens.length) % screens.length)
@@ -65,36 +57,56 @@ export function ProjectPreview({
     return () => window.removeEventListener(event, listener)
   }, [id])
 
-  const framed = variant === "feature" && crop
-  const style = framed
-    ? ({
-        ...Object.fromEntries(Object.entries(region(cover.w, crop.wide)).map(([k, v]) => [k + "-wide", v])),
-        ...Object.fromEntries(Object.entries(region(cover.w, crop.narrow)).map(([k, v]) => [k + "-narrow", v])),
-      } as CSSProperties)
-    : ({ "--ratio": `${cover.w} / ${cover.h}` } as CSSProperties)
-
   return (
     <div className={"preview is-" + variant}>
-      <button
-        type="button"
-        className={"shot" + (framed ? " framed" : "")}
-        style={style}
-        aria-label={`Open ${title} screenshots: ${cover.label}`}
-        aria-haspopup="dialog"
-        onClick={() => show(0)}
-      >
-        <img
-          src={`/work/${cover.file}.webp`}
-          alt={cover.alt}
-          width={cover.w}
-          height={cover.h}
-          loading={variant === "thumb" ? "lazy" : "eager"}
-          decoding="async"
-        />
-        <span className="expand" aria-hidden="true">
-          <Maximize2 size={15} />
-        </span>
-      </button>
+      {variant === "card" ? (
+        <button
+          type="button"
+          className={"showcase " + id + (mobile ? " responsive-site" : "")}
+          aria-label={"Preview " + title}
+          aria-haspopup="dialog"
+          onClick={() =>
+            show(mobile && matchMedia("(max-width: 610px)").matches ? screens.indexOf(mobile) : 0)
+          }
+        >
+          <span className="desktop-screen">
+            <img src={`/work/${cover.file}.webp`} alt={cover.alt} width={cover.w} height={cover.h} loading="lazy" />
+          </span>
+          {mobile && (
+            <span className="phone-screen">
+              <img src={`/work/${mobile.file}.webp`} alt={mobile.alt} width={mobile.w} height={mobile.h} loading="lazy" />
+            </span>
+          )}
+          {diagram && (
+            <span className="diagram-screen">
+              <img src={`/work/${diagram.file}.webp`} alt="" width={diagram.w} height={diagram.h} loading="lazy" />
+            </span>
+          )}
+          <span className="expand">
+            <Maximize2 size={16} />
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="shot"
+          style={{ "--ratio": `${cover.w} / ${cover.h}` } as CSSProperties}
+          aria-label={`Open ${title} screenshots: ${cover.label}`}
+          aria-haspopup="dialog"
+          onClick={() => show(0)}
+        >
+          <img
+            src={`/work/${cover.file}.webp`}
+            alt={cover.alt}
+            width={cover.w}
+            height={cover.h}
+            decoding="async"
+          />
+          <span className="expand" aria-hidden="true">
+            <Maximize2 size={15} />
+          </span>
+        </button>
+      )}
       {variant === "case" && screens.length > 1 && (
         <ul className="strip" aria-label={`More ${title} screens`}>
           {screens.map((screen, i) =>

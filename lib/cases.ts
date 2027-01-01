@@ -6,10 +6,6 @@ export const caseInfo: Record<
   {
     // The first screen is the cover. Sizes are the WebP's pixel dimensions.
     screens: { file: string; label: string; alt: string; w: number; h: number; diagram?: boolean }[]
-    // Source-pixel regions [x, y, width, height] of the cover for the featured slot.
-    crop?: { wide: number[]; narrow: number[] }
-    // A short explanation for when this project leads the gallery.
-    pitch?: string
     // A worked example with fictional inputs.
     example?: { caption: string; rows: [string, string][] }
     group: Exclude<ProjectFilter, "All">
@@ -23,13 +19,10 @@ export const caseInfo: Record<
 > = {
   "lending-policy-assistant": {
     screens: [
-      { file: "lending-employee", label: "Employee chat", alt: "The employee view suggests questions about loan limits and policy changes.", w: 1520, h: 998 },
       { file: "lending-policy-assistant", label: "Role selection", alt: "The lending assistant offers employee and customer views.", w: 1520, h: 998 },
       { file: "lending-pipeline", label: "RAG pipeline", alt: "Docling and PyMuPDF feed a searchable SQLite database. The main agent delegates policy questions to a research agent that retrieves clauses and checks citations.", w: 1912, h: 1606, diagram: true },
+      { file: "lending-employee", label: "Employee chat", alt: "The employee view suggests questions about loan limits and policy changes.", w: 1520, h: 998 },
     ],
-    crop: { wide: [140, 0, 1240, 680], narrow: [150, 0, 660, 520] },
-    pitch:
-      "A policy can change while an application is under review. I built a tool that looks up the rule for that date and points staff to the clause or memo they can check.",
     group: "AI",
     year: "2026",
     flow: ["Question", "Research", "Sources", "Citation check"],
@@ -63,13 +56,10 @@ export const caseInfo: Record<
   },
   "shikali-threads": {
     screens: [
-      { file: "shikali-collection", label: "Collection", alt: "Clothing catalog with search, category and type filters, and price sorting.", w: 2048, h: 1280 },
       { file: "shikali-threads", label: "Storefront", alt: "The Shikali Threads storefront highlights new arrivals.", w: 2048, h: 1280 },
       { file: "shikali-mobile", label: "Mobile storefront", alt: "New arrivals and the latest collection on a phone.", w: 624, h: 1350 },
+      { file: "shikali-collection", label: "Collection", alt: "Clothing catalog with search, category filters and price sorting.", w: 2048, h: 1280 },
     ],
-    crop: { wide: [150, 340, 1780, 940], narrow: [170, 380, 820, 640] },
-    pitch:
-      "The collection page starts from the full catalog, applies the search term and the category and type filters together, then sorts what’s left by price. The cart tracks each size separately, so two sizes of the same shirt stay two lines.",
     group: "Web dev",
     year: "2026",
     flow: ["Browse", "Choose size", "Cart", "Checkout"],
