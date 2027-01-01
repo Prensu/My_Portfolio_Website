@@ -129,15 +129,44 @@ test("activity accepts catalog IDs only, caches timestamps, and tolerates GitHub
   assert.deepEqual(await (await request("audio")).json(), { date: null })
 })
 
-test("each case study has a desktop cover and valid WebP screenshots", () => {
+// Reads the canvas size from a WebP header so each screen can reserve its space before loading.
+function webpSize(image: Buffer) {
+  const chunk = image.toString("ascii", 12, 16)
+  if (chunk === "VP8X") return [image.readUIntLE(24, 3) + 1, image.readUIntLE(27, 3) + 1]
+  if (chunk === "VP8L") {
+    const bits = image.readUInt32LE(21)
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1]
+  }
+  return [image.readUInt16LE(26) & 0x3fff, image.readUInt16LE(28) & 0x3fff]
+}
+test("each case study has a desktop cover and valid WebP screenshots with recorded sizes", () => {
   for (const { id } of projects) {
-    const { screens } = caseInfo[id]
-    assert.equal(screens[0].file, id)
-    for (const { file, alt, label } of screens) {
+    const { screens, crop } = caseInfo[id]
+    assert.ok(!screens[0].diagram && !screens[0].file.endsWith("-mobile"), id + " needs a desktop cover")
+    assert.equal(new Set(screens.map((s) => s.file)).size, screens.length)
+    for (const { file, alt, label, w, h } of screens) {
       assert.ok(alt && label)
       const image = readFileSync(`public/work/${file}.webp`)
       assert.equal(image.toString("ascii", 8, 12), "WEBP")
+      assert.deepEqual(webpSize(image), [w, h], file + " size")
     }
+    for (const [x, y, w, h] of crop ? [crop.wide, crop.narrow] : [])
+      assert.ok(x >= 0 && y >= 0 && x + w <= screens[0].w && y + h <= screens[0].h, id + " crop")
+  }
+  assert.equal(caseInfo["lending-policy-assistant"].screens[0].file, "lending-employee")
+  assert.equal(caseInfo["shikali-threads"].screens[0].file, "shikali-collection")
+})
+test("the loan comparison matches the payment formula and is labelled fictional", () => {
+  const emi = (p: number, rate: number, n: number) => {
+    const r = rate / 12, f = (1 + r) ** n
+    return ((p * r * f) / (f - 1)).toFixed(2)
+  }
+  const { example, proof } = caseInfo["loan-quote-assistant"]
+  assert.match(example!.caption, /^Fictional example/)
+  for (const [months, value] of [[36, "20,506.58"], [48, "16,395.89"]] as const) {
+    assert.equal(Number(value.replace(",", "")).toFixed(2), emi(600000, 0.14, months))
+    assert.ok(example!.rows.some(([term, v]) => term === months + " months" && v.startsWith(value)))
+    assert.ok(proof.includes(value))
   }
 })
 

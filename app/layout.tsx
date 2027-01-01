@@ -4,7 +4,6 @@ import "@fontsource/caveat/latin-600.css"
 import "./globals.css"
 import "./chat.css"
 import { Header } from "../components/Shell"
-import { Chat } from "../components/Chat"
 import { profile } from "../lib/profile"
 
 export const metadata: Metadata = {
@@ -40,7 +39,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <Header />
         <main id="main">{children}</main>
-        <Chat />
       </body>
     </html>
   )

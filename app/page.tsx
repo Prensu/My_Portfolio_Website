@@ -1,6 +1,6 @@
 import { PortfolioSections } from "../components/Sections"
 import { getProjects } from "../server/projects"
-import { Mail, ArrowDownRight, MapPin, ArrowDown } from "lucide-react"
+import { ArrowDownRight, MapPin } from "lucide-react"
 import { Keyboard } from "../components/Keyboard"
 import { Clock } from "../components/Shell"
 import { Socials } from "../components/Icons"
@@ -40,8 +40,7 @@ export default async function Home() {
               <a className="button primary" href="#projects">
                 View projects <ArrowDownRight size={19} />
               </a>
-              <a className="button" href="#contact">
-                <Mail size={18} />
+              <a className="textlink quiet" href="#contact">
                 Get in touch
               </a>
             </div>
@@ -50,9 +49,6 @@ export default async function Home() {
         </div>
         <footer className="status">
           <Socials />
-          <a href="#projects" className="scroll-cue">
-            <ArrowDown size={16} /> Scroll to explore
-          </a>
           <div className="timezone">
             <MapPin size={17} />
             Lalitpur, Nepal <span className="slash">/</span> <Clock />

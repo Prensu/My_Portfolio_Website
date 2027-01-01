@@ -23,7 +23,7 @@ The header, About and assistant all use Prensu’s uploaded two-page CV in `publ
 
 ## Assistant
 
-The portfolio guide answers from the public catalog and remembers recent messages in session storage for up to two hours on restore. Visitors can clear the chat. Server deployments have optional Gemini support. To enable it on a Node host, set `GEMINI_API_KEY` and `GEMINI_MODEL` on the server. With a key, the server sends the question, recent turns and portfolio data to the provider. Keep credentials out of Git. The local guide handles service interruptions.
+The portfolio guide opens from the Ask button in the header. It answers from the public catalog and remembers recent messages in session storage for up to two hours on restore. Visitors can clear the chat. Server deployments have optional Gemini support. To enable it on a Node host, set `GEMINI_API_KEY` and `GEMINI_MODEL` on the server. With a key, the server sends the question, recent turns and portfolio data to the provider. Keep credentials out of Git. The local guide handles service interruptions.
 
 ## Design
 
@@ -31,7 +31,7 @@ The portfolio guide answers from the public catalog and remembers recent message
 
 ## Project screenshots
 
-The gallery and case studies share the screens listed in `lib/cases.ts`. Store WebP captures in `public/work`, with the desktop image first and the optional phone image named `<id>-mobile.webp`. The viewer supports the arrow keys and Escape. The gallery defaults to AI. Link to Web dev with `/?work=web#projects` and to All with `/?work=all#projects`. Demo links come from `prisma/catalog.ts`.
+The gallery and case studies share the screens listed in `lib/cases.ts`. Store WebP captures in `public/work`. The first screen is the cover and must be a desktop capture. Optional phone images are named `<id>-mobile.webp`. Record each image's pixel size as `w` and `h` so the page can reserve its space before it loads. The tests compare these values with the files. The first project in the active filter gets a wide slot. Its optional `crop` in `lib/cases.ts` selects the region of the cover to show there, as source-pixel `[x, y, width, height]` values for wide and narrow layouts. The viewer opens on the screen the visitor clicked and supports the arrow keys and Escape. The gallery defaults to AI. Link to Web dev with `/?work=web#projects` and to All with `/?work=all#projects`. Demo links come from `prisma/catalog.ts`.
 
 Shikali Threads, Yatriko Gears, Blazibyte and AI Code Reviewer were captured on their public deployments. Lending Policy Assistant, Loan Quote Assistant, DocChat, Audio Noise Cleaner and Handwritten Digit Recognizer were captured from local runs of their project code.
 

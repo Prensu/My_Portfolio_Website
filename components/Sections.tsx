@@ -1,4 +1,4 @@
-import { Download, Github, Mail, BriefcaseBusiness, GraduationCap, ArrowUp } from "lucide-react"
+import { Download, Github, ArrowUp } from "lucide-react"
 import { Contact } from "./Contact"
 import { Socials } from "./Icons"
 import { Projects } from "./Projects"
@@ -12,7 +12,7 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
       <section className="wrap inside" id="projects" aria-labelledby="work-title" tabIndex={-1}>
         <div className="inline-title">
           <h2 className="section-title" id="work-title">
-            Selected work<i>.</i>
+            Selected work
           </h2>
           <a
             className="textlink"
@@ -29,7 +29,7 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
         <div className="bio">
           <div>
             <h2 className="section-title" id="bio-title">
-              About me<i>.</i>
+              About me
             </h2>
             <p className="lead">
               I’m an AI/ML engineer and full-stack developer based in Lalitpur, Nepal.
@@ -40,38 +40,29 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
               lending rules back to policy documents. I also build storefronts like{" "}
               <a href="/projects/shikali-threads/">Shikali Threads</a>.
             </p>
-            <div className="background">
+            <dl className="background">
               <div>
-                <BriefcaseBusiness aria-hidden="true" />
-                <div>
-                  <h3>AI/ML Intern</h3>
-                  <span>Alpinist Studios</span>
+                <dt>May – Aug 2026</dt>
+                <dd>
+                  <h3>AI/ML Intern, Alpinist Studios</h3>
                   <p>
                     I tuned document search for chatbots and built a code review assistant
                     that uses a knowledge graph.
                   </p>
-                </div>
-                <small>May – Aug 2026</small>
+                </dd>
               </div>
               <div>
-                <GraduationCap aria-hidden="true" />
-                <div>
+                <dt>2026</dt>
+                <dd>
                   <h3>BSc in Computer Science and Information Technology</h3>
-                  <span>Tribhuvan University</span>
-                </div>
-                <small>2026</small>
+                  <p>Tribhuvan University</p>
+                </dd>
               </div>
-            </div>
-            <div className="actions">
-              <a href={profile.resume} download className="button primary">
-                <Download size={18} />
-                Resume
-              </a>
-              <a href="#contact" className="button">
-                <Mail size={18} />
-                Get in touch
-              </a>
-            </div>
+            </dl>
+            <a href={profile.resume} download className="textlink">
+              <Download size={18} />
+              Download my résumé (PDF)
+            </a>
           </div>
           <figure>
             <img width="460" height="460" src="/prensu.jpg" alt="Prensu Dangol" loading="lazy" />
@@ -84,7 +75,7 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
       </section>
       <section className="wrap inside" id="stack" aria-labelledby="stack-title" tabIndex={-1}>
         <h2 className="section-title" id="stack-title">
-          Tech stack<i>.</i>
+          Tech stack
         </h2>
         <TechStack />
       </section>
