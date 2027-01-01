@@ -1,8 +1,8 @@
 // Each entry connects one of the keyboard shortcuts to a specific implementation.
 export const examples: Record<string, { project: string; detail: string }> = {
   P: {
-    project: "review",
-    detail: "I use Python to check that each review comment points to a real line of code and to combine duplicate findings.",
+    project: "lending-policy-assistant",
+    detail: "Python checks that policy citations in each answer came from the sources the research agent retrieved.",
   },
   L: {
     project: "docchat",
@@ -25,8 +25,8 @@ export const examples: Record<string, { project: string; detail: string }> = {
     detail: "I used TypeScript to keep the agency’s services and portfolio entries consistent across reusable React components.",
   },
   J: {
-    project: "audio",
-    detail: "JavaScript splits large uploads into chunks and shows progress while the server cleans the audio.",
+    project: "shikali-threads",
+    detail: "I used JavaScript to combine search terms, clothing categories and price sorting in a single collection view.",
   },
   O: {
     project: "yatriko",

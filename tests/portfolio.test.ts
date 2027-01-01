@@ -7,7 +7,7 @@ import { profile, projects } from "../lib/profile"
 import { chat } from "../server/chat"
 
 test("catalog and contact actions", () => {
-  assert.equal(projects.length, 6)
+  assert.equal(projects.length, 9)
   assert.deepEqual(
     questions.map((q) => answer(q).topic),
     ["work", "stack", "contact"],
@@ -63,7 +63,7 @@ test("Gemini response and outage fallback with mocked network", async (t) => {
   assert.equal(fallback.topic, "yatriko")
 })
 
-import { caseInfo } from "../lib/cases"
+import { caseInfo, filters } from "../lib/cases"
 import { keyLayout, skills, stackTools } from "../lib/skills"
 import { examples } from "../lib/examples"
 import { projectDeck } from "../lib/geometry"
@@ -164,4 +164,18 @@ test("the assistant can link to the background and interactive stack", () => {
   assert.match(answer("Where did Prensu intern?").text, /Alpinist Studios/)
   assert.match(answer("What is his degree?").text, /Tribhuvan University/)
   assert.equal(answer("What’s his tech stack?").links?.[0].url, "/#stack")
+})
+
+test("AI opens first and Web dev accounts for every other project", () => {
+  assert.deepEqual(filters, ["AI", "Web dev", "All"])
+  const group = (name: string) => projects.filter((p) => caseInfo[p.id].group === name)
+  assert.deepEqual(group("AI").map((p) => p.id), [
+    "lending-policy-assistant", "loan-quote-assistant", "review", "docchat", "digits",
+  ])
+  assert.deepEqual(group("Web dev").map((p) => p.id), ["shikali-threads", "yatriko", "blazibyte", "audio"])
+  assert.deepEqual(answer("Show me Web dev projects").links?.map((l) => l.url), group("Web dev").map((p) => p.repo))
+  assert.equal(answer("How does lending policy RAG work?").topic, "lending-policy-assistant")
+  assert.equal(answer("Explain loan quotes").topic, "loan-quote-assistant")
+  assert.equal(answer("Shikali Threads").topic, "shikali-threads")
+  assert.ok(caseInfo["lending-policy-assistant"].screens.some((s) => s.diagram && s.file === "lending-pipeline"))
 })

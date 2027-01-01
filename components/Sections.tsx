@@ -32,11 +32,13 @@ export function PortfolioSections({ projects }: { projects: Project[] }) {
               About me<i>.</i>
             </h2>
             <p className="lead">
-              I’m based in Lalitpur, Nepal. Some of my best project ideas come from the trail.
+              I’m an AI/ML engineer and full-stack developer based in Lalitpur, Nepal.
             </p>
             <p>
-              I film my treks on a GoPro. When I wanted to remove background noise without
-              re-encoding hours of video, I built <a href="/projects/audio/">Audio Noise Cleaner</a>.
+              I build AI tools that help people check where an answer came from. My{" "}
+              <a href="/projects/lending-policy-assistant/">Lending Policy Assistant</a> traces
+              lending rules back to policy documents. I also build storefronts like{" "}
+              <a href="/projects/shikali-threads/">Shikali Threads</a>.
             </p>
             <div className="background">
               <div>

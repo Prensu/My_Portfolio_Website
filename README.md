@@ -31,12 +31,12 @@ The portfolio guide answers from the public catalog and remembers recent message
 
 ## Project screenshots
 
-The gallery and case studies share the screens listed in `lib/cases.ts`. Store WebP captures in `public/work`, with the desktop image first and the optional phone image named `<id>-mobile.webp`. The viewer supports the arrow keys and Escape. The Live filter uses the demo links in `prisma/catalog.ts`.
+The gallery and case studies share the screens listed in `lib/cases.ts`. Store WebP captures in `public/work`, with the desktop image first and the optional phone image named `<id>-mobile.webp`. The viewer supports the arrow keys and Escape. The gallery defaults to AI. Link to Web dev with `/?work=web#projects` and to All with `/?work=all#projects`. Demo links come from `prisma/catalog.ts`.
 
-Yatriko Gears, Blazibyte and AI Code Reviewer were captured on their public deployments. DocChat, Audio Noise Cleaner and Handwritten Digit Recognizer were captured from local runs of their project code.
+Shikali Threads, Yatriko Gears, Blazibyte and AI Code Reviewer were captured on their public deployments. Lending Policy Assistant, Loan Quote Assistant, DocChat, Audio Noise Cleaner and Handwritten Digit Recognizer were captured from local runs of their project code.
 
 ## Publish to prensu.com.np
 
-Run `npm run build:pages` for the GitHub Pages export. The build stages a copy without the two server-only API routes, checks each navigation target, compares the résumé and verifies all six case studies. Deploy only `.pages-build/out`. The Pages workflow runs the build and checks on pushes to main. GitHub Pages should use GitHub Actions as the publishing source and retain the existing custom domain.
+Run `npm run build:pages` for the GitHub Pages export. The build stages a copy without the two server-only API routes, checks each navigation target, compares the résumé and verifies all published case studies. Deploy only `.pages-build/out`. The Pages workflow runs the build and checks on pushes to main. GitHub Pages should use GitHub Actions as the publishing source and retain the existing custom domain.
 
 The Pages version answers questions in the browser. It skips the server activity feed and makes no Gemini requests. For the full server version run `npm run build` and `npm start` on a Node host.

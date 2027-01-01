@@ -888,15 +888,6 @@ figcaption,
   font-size: 0.94rem;
   border: 1px solid var(--line);
 }
-.filters button i {
-  display: inline-block;
-  width: 0.48rem;
-  height: 0.48rem;
-  margin-right: 0.38rem;
-  background: #30b377;
-  border-radius: 50%;
-  vertical-align: 0.1em;
-}
 .filters button[aria-pressed="true"],
 .filters button:hover {
   background: var(--ink);
@@ -984,6 +975,18 @@ figcaption,
   cursor: zoom-in;
   background: linear-gradient(135deg, var(--glow), var(--base) 85%);
 }
+.lending-policy-assistant {
+  --glow: #cce9df;
+  --base: #61aa9d;
+}
+.loan-quote-assistant {
+  --glow: #d7e8ff;
+  --base: #849eca;
+}
+.shikali-threads {
+  --glow: #ffe5e6;
+  --base: #cc8994;
+}
 .yatriko {
   --glow: #e2ede5;
   --base: #92b8ac;
@@ -1009,6 +1012,7 @@ figcaption,
   --base: #e8ba74;
 }
 .desktop-screen,
+.diagram-screen,
 .phone-screen {
   display: block;
   box-shadow: 0 2.4cqw 4cqw -1.6cqw #13161f55, 0 0.3cqw 1cqw #13161f15;
@@ -1031,6 +1035,21 @@ figcaption,
   left: 5.5%;
   width: 78%;
 }
+.showcase:has(.diagram-screen) .desktop-screen {
+  position: absolute;
+  width: 72%;
+  top: 9%;
+  left: 6%;
+}
+.diagram-screen {
+  position: absolute;
+  bottom: 7%;
+  right: 6%;
+  width: 44%;
+  background: white;
+  border: .24cqw solid white;
+}
+.lending-policy-assistant .diagram-screen { width: 37%; }
 .phone-screen {
   position: absolute;
   width: 20%;
@@ -1062,6 +1081,7 @@ figcaption,
   .showcase:hover .desktop-screen {
     transform: translateY(-1.1cqw) scale(1.025);
   }
+  .showcase:hover .diagram-screen,
   .showcase:hover .phone-screen {
     transform: translateY(-2.3cqw);
   }
@@ -1105,6 +1125,7 @@ html:has(.viewer[open]) {
   justify-content: space-between;
   text-align: left;
 }
+.viewer-bar a { text-decoration: underline; text-underline-offset: 4px; }
 .viewer-bar button {
   flex: none;
   display: grid;
@@ -1177,6 +1198,15 @@ html:has(.viewer[open]) {
   letter-spacing: -0.04em;
   font-size: 1.3rem;
 }
+.architecture img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+}
+.architecture > a { align-self: start; }
+.architecture h2 + p { margin-top: 1.1rem; }
 .study .textlink {
   margin-top: 1rem;
 }
@@ -1460,13 +1490,6 @@ figcaption {
   }
 }
 @media (max-width: 475px) {
-  .filters span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
   .filters button {
     padding-inline: clamp(0.42rem, 3.4vw - 0.25rem, 0.75rem);
   }

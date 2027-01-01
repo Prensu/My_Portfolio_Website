@@ -9,6 +9,7 @@ export function ProjectPreview({ id, title }: { id: string; title: string }) {
   const [index, setIndex] = useState(0)
   const { screens } = caseInfo[id]
   const mobile = screens.find((screen) => screen.file.endsWith("-mobile"))
+  const diagram = screens.find((screen) => screen.diagram)
   const current = screens[index]
   const step = (delta: number) => setIndex((i) => (i + delta + screens.length) % screens.length)
 
@@ -30,6 +31,11 @@ export function ProjectPreview({ id, title }: { id: string; title: string }) {
         {mobile && (
           <span className="phone-screen">
             <img src={`/work/${mobile.file}.webp`} alt={mobile.alt} loading="lazy" />
+          </span>
+        )}
+        {diagram && (
+          <span className="diagram-screen">
+            <img src={`/work/${diagram.file}.webp`} alt="" loading="lazy" />
           </span>
         )}
         <span className="expand">
@@ -58,7 +64,12 @@ export function ProjectPreview({ id, title }: { id: string; title: string }) {
             <button aria-label="Previous screenshot" onClick={() => step(-1)}><ArrowLeft /></button>
           )}
           <span aria-live="polite">
-            {screens.length > 1 && `${index + 1} / ${screens.length} · `}{current.label}
+            {screens.length > 1 && `${index + 1} / ${screens.length} · `}
+            {current.diagram ? (
+              <a href={`/work/${current.file}.webp`} target="_blank" rel="noreferrer">
+                {current.label} ↗
+              </a>
+            ) : current.label}
           </span>
           {screens.length > 1 && (
             <button aria-label="Next screenshot" onClick={() => step(1)}><ArrowRight /></button>

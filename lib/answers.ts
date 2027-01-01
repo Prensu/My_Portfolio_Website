@@ -3,9 +3,12 @@ import { projects, profile } from "./profile"
 export type Topic = "profile" | "work" | "stack" | "contact" | "resume" | string
 export type Answer = { text: string; topic: Topic; links?: { label: string; url: string }[] }
 const subjects: Record<string, RegExp> = {
+  "lending-policy-assistant": /lending|policy|policies|ask_policy|bm25|fts5|pymupdf/i,
+  "loan-quote-assistant": /loan|monthly payment|\bemi\b/i,
+  "shikali-threads": /shikali|threads|clothing|fashion/i,
   yatriko: /yatrik|rental|booking|trekk|camping|gear|mongo|storefront|e-?commerce/i,
   review: /review|static analysis|lint|pydantic|ruff|verdict/i,
-  audio: /audio|go ?pro|video|media|ffmpeg|noise|fastapi/i,
+  audio: /audio|video|media|ffmpeg|noise|fastapi/i,
   blazibyte: /blazi|agency/i,
   docchat: /docchat|document|retrieval|langgraph|rag\b/i,
   digits: /digit|handwrit|keras|tensorflow|cnn|neural|recogniz/i,
@@ -15,14 +18,14 @@ const projectLinks = projects.map((p) => ({ label: p.title, url: p.repo }))
 export function answer(message: string, topic: Topic = "profile"): Answer {
   const s = message.toLowerCase().trim().replace(/[’]/g, "'")
   const named = projects.find((p) => subjects[p.id]?.test(s))
-  const order = s.match(/\b(first|second|third|fourth|fifth|last)\b/)?.[1]
+  const order = s.match(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|last)\b/)?.[1]
   const previous = projects.find((p) => p.id === topic)
   const project =
     named ??
     (order === "last"
       ? projects.at(-1)
       : order
-        ? projects[["first", "second", "third", "fourth", "fifth"].indexOf(order)]
+        ? projects[["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"].indexOf(order)]
         : undefined)
   const followup = project || previous
   if (/\b(resum[eé]|r[eé]sum[eé]|cv)\b/.test(s))
@@ -32,7 +35,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
       links: [{ label: "View resume", url: profile.resume }],
     }
   if (
-    /contact|e-?mail|reach|get in touch|collab|hire|hiring|availability|freelanc|work with|phone|rates|job|opportunit/.test(
+    /contact|e-?mail|reach|get in touch|collab|hire|hiring|availability|freelanc|work with|phone|job|opportunit/.test(
       s,
     ) ||
     (!project && /available/.test(s) && !/demo/.test(s))
@@ -64,21 +67,19 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
       topic: "profile",
       text: "This portfolio uses Next.js and TypeScript. The 3D keyboard shows Prensu’s tools. Press a key to see the technology name or switch on the sound to hear each keystroke. Prisma and SQLite supply the project catalog.",
     }
-  if (/\b(ai|ml|machine learning) (projects?|work|tools?)\b/.test(s) && !named)
+  const category = /\b(ai|ml|machine learning) (projects?|work|tools?)\b/.test(s)
+    ? "AI"
+    : /\bweb( dev(elopment)?)? (projects?|work|apps?|sites?)\b/.test(s)
+      ? "Web dev"
+      : undefined
+  if (!project && (category || /\b(projects?|portfolio|what.*built|what.*made|show.*work|best work|recent work|examples)\b/.test(s))) {
+    const links = projectLinks.filter((_, i) => !category || caseInfo[projects[i].id].group === category)
     return {
       topic: "work",
-      text: "Try AI Code Reviewer for Python, DocChat for document research or Handwritten Digit Recognizer for computer vision.",
-      links: projectLinks.filter((_, i) => caseInfo[projects[i].id].group === "AI"),
+      text: `Prensu’s ${category ? category + " " : ""}projects include ${links.map((l) => l.label).join(", ")}. Ask about a project or explore its source below.`,
+      links,
     }
-  if (
-    !project &&
-    /\b(projects?|portfolio|what.*built|what.*made|show.*work|best work|recent work|examples)\b/.test(s)
-  )
-    return {
-      topic: "work",
-      text: "Prensu’s projects include Yatriko Gears, Blazibyte, AI Code Reviewer, DocChat, Audio Noise Cleaner and Handwritten Digit Recognizer. Ask about any of them, or open the source below.",
-      links: projectLinks,
-    }
+  }
   const stack =
     /stack|tech|language|skills|framework|built with|what.*use|tools|python|react|typescript|programming|experience/.test(
       s,
@@ -111,7 +112,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
   if (/\b(demo|demos|live|try)\b/.test(s))
     return {
       topic: "work",
-      text: "Yatriko Gears, AI Code Reviewer and Blazibyte have live demos.",
+      text: "You can try these projects online.",
       links: projects.flatMap((p) => (p.demo ? [{ label: p.title, url: p.demo }] : [])),
     }
   if (/github|repo|source code/.test(s))
@@ -129,7 +130,7 @@ export function answer(message: string, topic: Topic = "profile"): Answer {
   if (/\b(hi|hey|hello|namaste|about|prensu|who|yourself|you|him|background|what.*do)\b/.test(s))
     return {
       topic: "profile",
-      text: "Namaste! Prensu Dangol is a developer in Nepal. He builds full-stack apps and Python AI tools, from a trekking gear store to an automated Python code reviewer.",
+      text: "Namaste! Prensu Dangol is a developer in Nepal. He builds full-stack apps and Python AI tools, from online storefronts to an assistant that finds lending rules and their sources.",
       links: [{ label: "About Prensu", url: "/#about" }],
     }
   if (/thank/.test(s))

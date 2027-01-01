@@ -2,20 +2,32 @@
 import { useEffect, useState } from "react"
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import { ProjectPreview } from "./ProjectPreview"
-import { caseInfo } from "../lib/cases"
+import { caseInfo, filters, type ProjectFilter } from "../lib/cases"
 import type { Project } from "../lib/profile"
 
 export function Projects({ list }: { list: Project[] }) {
-  const [group, setGroup] = useState("All")
-  const shown = list.filter((p) =>
-    group === "Live" ? Boolean(p.demo) : group === "All" || caseInfo[p.id].group === group,
-  )
+  const [group, setGroup] = useState<ProjectFilter>("AI")
+  useEffect(() => {
+    const view = new URLSearchParams(window.location.search).get("work")
+    if (view === "web") setGroup("Web dev")
+    if (view === "all") setGroup("All")
+  }, [])
+
+  function choose(name: ProjectFilter) {
+    const url = new URL(window.location.href)
+    if (name === "AI") url.searchParams.delete("work")
+    else url.searchParams.set("work", name === "All" ? "all" : "web")
+    window.history.replaceState(window.history.state, "", url)
+    setGroup(name)
+  }
+
+  const shown = list.filter((p) => group === "All" || caseInfo[p.id].group === group)
   return (
     <>
       <div className="filters" role="group" aria-label="Filter projects">
-        {["All", "Live", "Web", "AI", "Tools"].map((name) => (
-          <button key={name} aria-pressed={group === name} onClick={() => setGroup(name)}>
-            {name === "Live" && <i aria-hidden="true" />}{name}
+        {filters.map((name) => (
+          <button key={name} aria-pressed={group === name} onClick={() => choose(name)}>
+            {name}
           </button>
         ))}
         <span aria-live="polite">

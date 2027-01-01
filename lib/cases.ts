@@ -1,8 +1,11 @@
+export const filters = ["AI", "Web dev", "All"] as const
+export type ProjectFilter = (typeof filters)[number]
+
 export const caseInfo: Record<
   string,
   {
-    screens: { file: string; label: string; alt: string }[]
-    group: string
+    screens: { file: string; label: string; alt: string; diagram?: boolean }[]
+    group: Exclude<ProjectFilter, "All">
     flow: string[]
     focus: string
     proof: string
@@ -11,13 +14,57 @@ export const caseInfo: Record<
     year: string
   }
 > = {
+  "lending-policy-assistant": {
+    screens: [
+      { file: "lending-policy-assistant", label: "Role selection", alt: "The lending assistant offers employee and customer views." },
+      { file: "lending-pipeline", label: "RAG pipeline", alt: "Docling and PyMuPDF feed a searchable SQLite database. The main agent delegates policy questions to a research agent that retrieves clauses and checks citations.", diagram: true },
+      { file: "lending-employee", label: "Employee chat", alt: "The employee view suggests questions about loan limits and policy changes." },
+    ],
+    group: "AI",
+    year: "2026",
+    flow: ["Question", "Research", "Sources", "Citation check"],
+    focus: "Which lending rule applied on the application date?",
+    proof:
+      "The citation check compares references in the answer with those returned by the tools. It flags missing or unknown citations. Employees can then read the source to check the interpretation.",
+    path: "blob/main/backend/src/agents/research_agent/citations.py",
+    link: "Read the citation checks",
+  },
+  "loan-quote-assistant": {
+    screens: [
+      { file: "loan-quote-assistant", label: "Sample loan question", alt: "Loan types and an example question about a 36-month personal loan." },
+      { file: "quote-agent", label: "Agent loop", alt: "The model requests tools, Python validates inputs and returns results, and the agent checks for stopping conditions.", diagram: true },
+    ],
+    group: "AI",
+    year: "2026",
+    flow: ["Request", "Rate lookup", "Limits", "Estimate"],
+    focus: "How does a longer term change the monthly payment?",
+    proof:
+      "For a fictional personal loan of 600,000 at 14% per year, the tool returns 20,506.58 per month over 36 months and 16,395.89 over 48 months. Ask for 72 months and it reports the product’s 60-month limit.",
+    path: "blob/main/src/loan_quote_assistant/tools/emi.py",
+    link: "See the payment calculation",
+  },
+  "shikali-threads": {
+    screens: [
+      { file: "shikali-threads", label: "Storefront", alt: "The Shikali Threads storefront highlights new arrivals." },
+      { file: "shikali-mobile", label: "Mobile storefront", alt: "New arrivals and the latest collection on a phone." },
+      { file: "shikali-collection", label: "Collection", alt: "Clothing catalog with search, category filters and price sorting." },
+    ],
+    group: "Web dev",
+    year: "2026",
+    flow: ["Browse", "Choose size", "Cart", "Checkout"],
+    focus: "How can shoppers narrow a collection and keep their selections?",
+    proof:
+      "The collection starts from the full catalog, applies the search term and filters together, then sorts the results by price.",
+    path: "blob/main/src/pages/Collection.jsx",
+    link: "Explore collection filters",
+  },
   yatriko: {
     screens: [
       { file: "yatriko", label: "Storefront", alt: "Yatriko Gears homepage with a tent overlooking the mountains at sunset" },
       { file: "yatriko-mobile", label: "Mobile storefront", alt: "Mobile view of the camping gear store" },
       { file: "yatriko-rentals", label: "Rental catalog", alt: "Camping gear with nightly rental rates and availability" },
     ],
-    group: "Web",
+    group: "Web dev",
     year: "2026",
     flow: ["Cart", "Date check", "Inventory", "Total"],
     focus: "What happens when someone rents a tent and buys supplies together?",
@@ -43,14 +90,14 @@ export const caseInfo: Record<
     screens: [
       { file: "audio", label: "Audio cleanup settings", alt: "An uploaded WAV file with noise reduction and export settings" },
     ],
-    group: "Tools",
+    group: "Web dev",
     year: "2026",
     flow: ["Upload", "Denoise", "Sync", "Remux"],
-    focus: "How can I fix the sound without changing the original GoPro video?",
+    focus: "How can I fix the sound without changing the original video?",
     proof:
       "The regression tests generate sample files and check what happens to video, audio timing and metadata after processing.",
     path: "blob/main/tests/test_gopro.py",
-    link: "See GoPro tests",
+    link: "See video regression tests",
   },
   digits: {
     screens: [
@@ -84,7 +131,7 @@ export const caseInfo: Record<
       { file: "blazibyte-mobile", label: "Mobile homepage", alt: "Blazibyte’s introduction and contact options on a phone" },
       { file: "blazibyte-work", label: "Video portfolio", alt: "Client campaigns organized by video format" },
     ],
-    group: "Web",
+    group: "Web dev",
     year: "2026",
     flow: ["Routes", "Content", "Forms", "Validation"],
     focus: "How do you give an agency’s services a consistent experience?",
