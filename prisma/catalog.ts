@@ -73,21 +73,6 @@ export const catalog = [
     published: true,
   },
   {
-    id: "shikali-threads",
-    title: "Shikali Threads",
-    kind: "Fashion storefront",
-    summary:
-      "A responsive clothing store where shoppers can filter collections, choose sizes and review their cart before checkout.",
-    story:
-      "A shopper can order the same shirt in two sizes. I used React Context to track each size separately, so changing the quantity of one leaves the other alone. The order view carries those choices through checkout.",
-    detail:
-      "The collection page combines text search, category filters and price sorting. The cart tracks quantities by size. The checkout demonstrates delivery and payment selection in the browser without processing real payments.",
-    stack: "React, JavaScript, Vite, React Router, Tailwind CSS, Framer Motion",
-    repo: "Shikali-Threads",
-    demo: "https://frontend-fyw5.vercel.app/",
-    published: true,
-  },
-  {
     id: "yatriko",
     title: "Yatriko Gears",
     kind: "Full-stack commerce",
@@ -114,6 +99,21 @@ export const catalog = [
     stack: "React, TypeScript, Vite, Tailwind CSS, Framer Motion, Zod",
     repo: "Blazibyte",
     demo: "https://blazibyte.com.np",
+    published: true,
+  },
+  {
+    id: "shikali-threads",
+    title: "Shikali Threads",
+    kind: "Fashion storefront",
+    summary:
+      "A responsive clothing store where shoppers can filter collections, choose sizes and review their cart before checkout.",
+    story:
+      "A shopper can order the same shirt in two sizes. I used React Context to track each size separately, so changing the quantity of one leaves the other alone. The order view carries those choices through checkout.",
+    detail:
+      "The collection page combines text search, category filters and price sorting. The cart tracks quantities by size. The checkout demonstrates delivery and payment selection in the browser without processing real payments.",
+    stack: "React, JavaScript, Vite, React Router, Tailwind CSS, Framer Motion",
+    repo: "Shikali-Threads",
+    demo: "https://frontend-fyw5.vercel.app/",
     published: true,
   },
   {
